@@ -1,0 +1,93 @@
+---
+// Hero option B (device-led): the sector word is the headline, one real device sits in front of it and turns with the pointer;
+// the panel colour changes with the sector. The pills below switch sector; it also advances on its own.
+import { site } from '../data/site';
+const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+const m = (n: string) => `${base}media/${n}.webp`;
+const { lead, deviceHero: items, trust } = site.hero;
+const first = items[0];
+---
+<section class="hero-b" data-hero-b id="top-b" aria-label="Introduction" style={`--hb-bg:${first.bg};--hb-fg:${first.fg}`}>
+  <div class="hb-panel" data-hb-panel>
+    <h1 class="hb-title" data-hb-title>
+      <span class="hb-lead">{lead}</span>
+      <span class="hb-words">
+        {items.map((it, i) => <span class={`hb-word${i === 0 ? ' is-active' : ''}`} data-hb-word aria-hidden={i === 0 ? 'false' : 'true'}>{it.word}</span>)}
+      </span>
+    </h1>
+    <div class="hb-stage" data-hb-stage aria-hidden="true">
+      {items.map((it, i) => (
+        <div class={`hb-dev${i === 0 ? ' is-active' : ''}`} data-hb-dev data-kind={it.image}>
+          <span class="hb-tilt"><img src={m(it.image)} alt="" decoding="async" loading={i === 0 ? 'eager' : 'lazy'} draggable="false" /></span>
+        </div>
+      ))}
+    </div>
+    <div class="hb-foot">
+      <div class="hb-chips" role="group" aria-label="Choose a sector">
+        {items.map((it, i) => (
+          <button type="button" class={`hb-chip${i === 0 ? ' is-active' : ''}`} data-hb-chip aria-pressed={i === 0 ? 'true' : 'false'}>{it.word}</button>
+        ))}
+      </div>
+      <div class="hb-cta-row">
+        <button type="button" class="btn hb-cta" data-open-quote>{site.hero.cta}</button>
+        <p class="hb-trust">{trust.join(' · ')}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .hero-b { position: relative; height: 100svh; min-height: 600px; padding: var(--frame); background: var(--g); display: none; }
+  html[data-hero="b"] .hero-b { display: block; }
+  html[data-hero="b"] .hero { display: none; }
+
+  .hb-panel {
+    position: relative; height: 100%; border-radius: var(--r); overflow: hidden; isolation: isolate;
+    background: var(--hb-bg); color: var(--hb-fg); transition: background-color 0.7s var(--ease), color 0.7s var(--ease);
+    --rx: 0deg; --ry: 0deg; --tx: 0px; --ty: 0px; --px: 0px;
+  }
+  .hb-title { position: absolute; left: var(--gutter); top: clamp(96px, 14vh, 150px); z-index: 1; margin: 0; font-weight: 400; letter-spacing: -0.055em; line-height: 0.86; display: flex; flex-direction: column; transform: translateX(var(--px)); will-change: transform; }
+  .hb-lead { font-size: clamp(30px, 4vw, 60px); letter-spacing: -0.035em; opacity: 0.72; margin-bottom: 0.1em; }
+  .hb-words { display: grid; font-size: clamp(76px, 15.5vw, 236px); }
+  .hb-word { grid-area: 1 / 1; opacity: 0; transform: translateY(40%); filter: blur(10px); transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), filter 0.6s var(--ease); }
+  .hb-word.is-active { opacity: 1; transform: none; filter: none; }
+
+  /* The device sits in front of the headline and overlaps its lower edge */
+  .hb-stage { position: absolute; inset: 0; z-index: 2; perspective: 1400px; pointer-events: none; }
+  .hb-dev { position: absolute; right: 3vw; bottom: 5svh; width: min(60vw, 900px); display: grid; place-items: end center; opacity: 0; transform: translateY(60px) scale(0.92); transition: opacity 0.6s var(--ease), transform 0.9s var(--ease); }
+  .hb-dev.is-active { opacity: 1; transform: none; }
+  .hb-dev[data-kind="cut-tablet"] { width: min(46vw, 700px); }
+  .hb-dev[data-kind="cut-headset"] { width: min(38vw, 580px); }
+  .hb-dev[data-kind="cut-printer"] { width: min(58vw, 860px); }
+  .hb-tilt { display: block; width: 100%; transform: translate3d(var(--tx), var(--ty), 0) rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; will-change: transform; animation: hb-float 7s ease-in-out infinite; }
+  .hb-tilt img { display: block; width: 100%; height: auto; filter: drop-shadow(0 44px 40px rgba(0, 0, 0, 0.32)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18)); user-select: none; }
+  @keyframes hb-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+
+  .hb-foot { position: absolute; left: var(--gutter); bottom: clamp(24px, 4.4svh, 48px); z-index: 3; display: grid; gap: 22px; }
+  .hb-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hb-chip {
+    padding: 0.62em 1.25em; border-radius: var(--pill); font-size: var(--f20); letter-spacing: -0.015em; line-height: 1.1;
+    border: 2px solid currentColor; color: inherit; opacity: 0.7;
+    transition: background-color var(--t) var(--ease), color var(--t) var(--ease), opacity var(--t) var(--ease), transform var(--t) var(--ease);
+  }
+  .hb-chip:hover { opacity: 1; transform: translateY(-2px); }
+  .hb-chip.is-active { opacity: 1; background: var(--hb-fg); color: var(--hb-bg); border-color: var(--hb-fg); }
+  .hb-cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; }
+  .hb-cta { background: var(--w); color: var(--ink); }
+  .hero-b .hb-panel[style] .hb-cta { background: var(--hb-fg); color: var(--hb-bg); }
+  .hb-trust { font-size: 18px; letter-spacing: -0.01em; opacity: 0.85; margin: 0; }
+
+  @media (max-width: 899px) {
+    .hero-b { min-height: 640px; }
+    .hb-title { top: 92px; }
+    .hb-words { font-size: clamp(60px, 21vw, 110px); }
+    .hb-dev, .hb-dev[data-kind] { right: 50%; margin-right: -46vw; width: 92vw; bottom: 30svh; }
+    .hb-dev[data-kind="cut-tablet"] { width: 70vw; margin-right: -35vw; }
+    .hb-dev[data-kind="cut-headset"] { width: 58vw; margin-right: -29vw; }
+    .hb-trust { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hb-tilt { animation: none; }
+    .hb-word, .hb-dev, .hb-panel { transition: none; }
+  }
+</style>

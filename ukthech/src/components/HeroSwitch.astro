@@ -1,0 +1,32 @@
+---
+// Review control for the concept: flips between hero option A (the film of four places) and option B (the device-led hero).
+// Remember the choice for the session, or open the page with ?hero=b. Delete this component once a hero is chosen.
+---
+<div class="hsw" data-hero-switch role="group" aria-label="Compare hero options">
+  <button type="button" class="hsw-b is-on" data-opt="a" aria-pressed="true">Hero A</button>
+  <button type="button" class="hsw-b" data-opt="b" aria-pressed="false">Hero B</button>
+</div>
+
+<style is:global>
+  .hsw { position: fixed; left: 16px; top: 16px; z-index: 60; display: flex; gap: 4px; padding: 5px; border-radius: var(--pill); background: rgba(22,24,27,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  @media (max-width: 899px) { .hsw { top: auto; left: auto; right: 12px; bottom: 12px; } }
+  .hsw-b { padding: 0.5em 1em; border-radius: var(--pill); font-size: 16px; color: rgba(242,240,235,0.85); line-height: 1.1; transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+  .hsw-b:hover { color: #fff; }
+  .hsw-b.is-on { background: var(--b); color: #fff; }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.hsw-b')];
+  const set = (v: string, scroll = false) => {
+    root.dataset.hero = v;
+    btns.forEach((b) => { const on = b.dataset.opt === v; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
+    try { sessionStorage.setItem('ukt-hero', v); } catch {}
+    window.dispatchEvent(new Event('resize'));
+    if (scroll) window.scrollTo({ top: 0 });
+  };
+  let v = 'a';
+  try { v = new URLSearchParams(location.search).get('hero') || sessionStorage.getItem('ukt-hero') || 'a'; } catch {}
+  set(v === 'b' ? 'b' : 'a');
+  btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.opt!, true)));
+</script>

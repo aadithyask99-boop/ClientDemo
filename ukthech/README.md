@@ -31,3 +31,6 @@ All photographs are generated stills (Google Flow, Nano Banana 2.1) of places an
 
 ## Checks run
 Build clean, no console errors, no horizontal overflow at 1440 or 390; the motion probe against 108.supply (about 146 scroll-moving elements against 165, no section without motion); media-quality (upscaled images listed above); detail-audit (each photograph once); Impeccable detect; owner-critic on the plan (three rounds) and the build.
+
+## Hero A/B (review control)
+The page has two heroes. A is the film of four places (brightened this round). B is device-led: the sector word is the headline, one real device (laptop, tablet, desktop PC, headset) sits in front and turns with the pointer, and the panel colour changes with the sector (`site.hero.deviceHero`). The small Hero A / Hero B pill (`HeroSwitch.astro`) flips between them; open `?hero=b` to land on B. When one is chosen, delete the other and `HeroSwitch.astro`. B reuses the quote section's device cutouts, so choosing B means giving the quote cloud different objects.
