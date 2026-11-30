@@ -4,7 +4,7 @@
 import { site } from '../data/site';
 const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
 const m = (n: string) => `${base}media/${n}.webp`;
-const { lead, scenes, interval, toast } = site.hero;
+const { lead, scenes, interval, toast, trust } = site.hero;
 // Where each place sits in a portrait crop (the subject of each frame)
 const focus: Record<string, string> = { 'hero-school': '68% 50%', 'hero-ward': '62% 50%', 'hero-council': '42% 50%', 'hero-hotel': '55% 50%' };
 ---
@@ -37,6 +37,13 @@ const focus: Record<string, string> = { 'hero-school': '68% 50%', 'hero-ward': '
           </button>
         ))}
       </div>
+    </div>
+    <div class="hero-pill hero-in" data-hero-pill>
+      <span class="hero-pill-dot" aria-hidden="true"></span>
+      <span class="hero-pill-text">{trust.join(' \u00B7 ')}</span>
+      <button type="button" class="hero-pill-x" aria-label="Dismiss" data-pill-x>
+        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg>
+      </button>
     </div>
     <a class="hero-toast hero-in" href="#promise">
       <img src={m(toast.image + '-thumb')} alt="" width="360" height="203" loading="eager" decoding="async" />
@@ -97,6 +104,18 @@ const focus: Record<string, string> = { 'hero-school': '68% 50%', 'hero-ward': '
     border-radius: 22px; background: rgba(22,24,27,0.5); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
     transition: transform var(--t) var(--ease), background-color var(--t) var(--ease);
   }
+  /* The announcement pill, as on 108: bottom centre, dismissible. It carries the client's three plain promises. */
+  .hero-pill {
+    position: absolute; left: 50%; bottom: clamp(20px, 2.2vw, 32px); transform: translateX(-50%); z-index: 3;
+    display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 20px; border-radius: var(--pill);
+    background: rgba(22,24,27,0.55); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    font-size: 17px; letter-spacing: -0.01em; color: var(--p); white-space: nowrap;
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+  .hero-pill.is-gone { opacity: 0; pointer-events: none; transform: translate(-50%, 12px); }
+  .hero-pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--b); flex: none; box-shadow: 0 0 0 4px rgba(70,99,255,0.25); }
+  .hero-pill-x { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.14); color: var(--p); transition: background-color var(--t) var(--ease); }
+  .hero-pill-x:hover { background: rgba(255,255,255,0.26); }
   .hero-toast:hover { transform: translateY(-4px); background: rgba(22,24,27,0.66); }
   .hero-toast img { width: 88px; height: 88px; border-radius: 14px; object-fit: cover; object-position: 28% 70%; flex: none; transition: transform 0.6s var(--ease); }
   .hero-toast:hover img { transform: scale(1.06); }
@@ -112,7 +131,7 @@ const focus: Record<string, string> = { 'hero-school': '68% 50%', 'hero-ward': '
     .hero { min-height: 520px; }
     .hero-thumb { width: 72px; height: 50px; }
     .hero-thumbs { gap: 6px; }
-    .hero-toast { display: none; }
+    .hero-toast, .hero-pill { display: none; }
     .hero-scene.is-active img { transition-duration: 8s; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -120,3 +139,14 @@ const focus: Record<string, string> = { 'hero-school': '68% 50%', 'hero-ward': '
     .hero-bar::after { animation: none !important; transform: scaleX(1); }
   }
 </style>
+
+<script>
+  const pill = document.querySelector<HTMLElement>('[data-hero-pill]');
+  if (pill) {
+    try { if (sessionStorage.getItem('ukt-pill') === '1') pill.classList.add('is-gone'); } catch {}
+    pill.querySelector('[data-pill-x]')?.addEventListener('click', () => {
+      pill.classList.add('is-gone');
+      try { sessionStorage.setItem('ukt-pill', '1'); } catch {}
+    });
+  }
+</script>

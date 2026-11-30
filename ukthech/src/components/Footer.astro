@@ -20,7 +20,6 @@ const tel = c.phone.replace(/[^\d+]/g, '');
         <span class="foot-ping" data-ping aria-hidden="true"></span>
       </div>
       <a class="foot-mail" href={`mailto:${c.email}`}>{c.email}</a>
-      <p class="foot-ph">{ui.placeholder}</p>
       <button type="button" class="btn foot-quote" data-open-quote>{ui.footerQuote}</button>
     </div>
     <nav class="foot-nav" aria-label="Footer">
@@ -35,6 +34,9 @@ const tel = c.phone.replace(/[^\d+]/g, '');
   <div class="foot-mark" data-foot-mark>
     <p class="fm"><span class="sr">{site.brand.name}</span><span class="fm-base" aria-hidden="true">{site.brand.name}</span><span class="fm-lit" aria-hidden="true">{site.brand.name}</span></p>
   </div>
+  <ul class="foot-promises pad" aria-label="Our promises">
+    {f.promises.map((t) => <li>{t}</li>)}
+  </ul>
   <div class="foot-meta pad">
     <p>{c.address}</p>
     <p>{c.company}</p>
@@ -77,6 +79,9 @@ const tel = c.phone.replace(/[^\d+]/g, '');
     -webkit-mask-image: radial-gradient(circle var(--lr, 4000px) at var(--lx, 50%) var(--ly, 50%), #000 0%, rgba(0, 0, 0, 0) 100%);
     mask-image: radial-gradient(circle var(--lr, 4000px) at var(--lx, 50%) var(--ly, 50%), #000 0%, rgba(0, 0, 0, 0) 100%); }
   .foot-meta { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding-bottom: clamp(20px, 3.6vh, 36px); font-size: var(--f20); color: rgba(242, 240, 235, 0.94); text-shadow: 0 1px 14px rgba(22,24,27,0.7); }
+  .foot-promises { position: relative; z-index: 2; list-style: none; margin: 0; padding-block: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: var(--f20); color: rgba(242,240,235,0.94); text-shadow: 0 1px 14px rgba(22,24,27,0.7); }
+  .foot-promises li { display: inline-flex; align-items: center; gap: 10px; }
+  .foot-promises li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--b); flex: none; }
   .foot-van { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(120px, 16vw, 240px); z-index: 3; pointer-events: none; }
 
   @media (max-width: 899px) {

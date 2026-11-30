@@ -5,10 +5,10 @@ const m = (n: string) => `media/${n}.webp`;
 export const site = {
   brand: { name: 'UK Thech', note: 'Working name only. The client is renaming; replace the wordmark when the new name arrives.' },
   contact: {
-    person: 'Your named contact',            // TO_CONFIRM: a real named person and photo
+    person: 'Talk to a person',                // TO_CONFIRM: a real named person and photo
     phone: '0000 000 0000',                  // TO_CONFIRM: direct number
     email: 'quotes@example.com',             // TO_CONFIRM: quote inbox (used for the mailto fallback)
-    address: 'UK address to confirm',        // TO_CONFIRM
+    address: 'Serving schools, councils and businesses across the UK', // TO_CONFIRM: registered address
     replyTime: 'a reply time we will confirm', // TO_CONFIRM
     company: 'Company number 13801574',      // from the client's current site
   },
@@ -23,6 +23,7 @@ export const site = {
   },
   hero: {
     lead: 'Tech for',
+    trust: ['UK based', 'Next-day delivery', '30-day credit'], // TO_CONFIRM: the client's own claims from its current site
     scenes: [
       { word: 'Schools', image: 'hero-school', alt: 'An empty school corridor at dusk with a charging trolley of laptops in warm low sun' },
       { word: 'Hospitals', image: 'hero-ward', alt: 'A curved wooden reception counter in a quiet health building at night' },
@@ -36,31 +37,51 @@ export const site = {
   },
   statement: {
     // The four sector words are set inline (marked by []). Words brighten with scroll.
-    text: 'We source the technology [schools], [hospitals], [councils] and [hotels] need, at a price that beats the quote you hold, and it arrives with the paperwork to prove it.',
+    text: 'We are an extension of your procurement team. We source the technology [schools], [hospitals], [councils] and [hotels] need, from every major supplier, at a price that beats the quote you hold.',
+    range: ['Name it, we got it.', 'Laptops', 'Desktops', 'MacBooks', 'iPads', 'Chromebooks', 'Printers', 'Ink and toner', 'Projectors', 'Smartboards', 'Software', 'Accessories'],
   },
-  schools: {
-    title: 'What schools buy first',
-    lead: { name: 'Chromebooks', line: 'The classroom workhorse, sourced new and boxed with full warranty.', image: 'obj-chromebooks', closeup: 'hero-hotel-alt' },
-    sideA: { name: 'Charging trolleys', line: 'Stored, charged and wheeled between rooms.', image: 'obj-trolley', closeup: 'hero-school-alt' },
-    sideB: { name: 'Tablets', line: 'For younger year groups and support staff.', image: 'obj-tablets', closeup: 'hero-council-alt' },
+  // The 'Most requested' carousel (108's 'Most picked'): the range, one buyer-benefit line each, a quote button that pre-fills the product.
+  range: {
+    title: 'Most requested.',
+    sub: 'Whatever the desk needs.',
+    cta: 'Get a quote',
+    items: [
+      { name: 'Chromebooks', line: 'Built for classrooms. New, boxed and fully warranted.', image: 'dev-chromebooks', product: 'Chromebooks' },
+      { name: 'Windows laptops', line: 'For staff, front desks and shared spaces.', image: 'dev-windows', product: 'Windows laptops' },
+      { name: 'MacBooks', line: 'For design, media and leadership teams.', image: 'dev-macbooks', product: 'MacBooks' },
+      { name: 'iPads and tablets', line: 'For young learners, wards and front of house.', image: 'dev-tablets', product: 'iPads and tablets' },
+      { name: 'Desktops and monitors', line: 'Dependable desks for offices, libraries and receptions.', image: 'dev-desktops', product: 'Desktops and monitors' },
+      { name: 'Printers, ink and toner', line: 'Print and scan, and never run dry.', image: 'dev-printers', product: 'Printers and ink' },
+      { name: 'Projectors and smartboards', line: 'For classrooms, boardrooms and training rooms.', image: 'dev-projectors', product: 'Projectors and smartboards' },
+      { name: 'Accessories and software', line: 'Headsets, chargers, licences and the small things.', image: 'dev-accessories', product: 'Accessories and software' },
+    ],
+  },
+  // 'Kind words' (108's testimonials): the two quotes from the client's current site, word for word. {brand} follows the rename.
+  testimonials: {
+    title: 'Kind words.',
+    sub: 'Trusted by businesses across the UK.',
+    items: [
+      { name: 'John', role: 'CEO', text: '{brand} helped us find the perfect laptops for our team. Their personalized approach made all the difference.' },
+      { name: 'Sarah', role: 'IT Manager', text: 'The customization options at {brand} allowed us to create tech solutions that perfectly align with our business needs' },
+    ],
   },
   quote: {
     heading: 'Tell us what you need',
-    products: ['Chromebooks', 'Windows laptops', 'MacBooks', 'Tablets', 'Something else'],
+    products: ['Chromebooks', 'Windows laptops', 'MacBooks', 'iPads and tablets', 'Desktops and monitors', 'Printers and ink', 'Projectors and smartboards', 'Accessories and software', 'Something else'],
     quantities: ['10', '30', '60', '100', '250+'],
     whens: ['this month', 'next month', 'before September', 'later this year'],
     defaults: { product: 'Chromebooks', quantity: '30', when: 'before September' },
-    confirm: 'Thank you. This is a concept, so nothing was sent, but this is the quote you asked for:',
+    confirm: 'Thank you. Here is your request, ready to send:',
     objects: ['cut-chromebooks', 'cut-trolley', 'cut-tablets', 'cut-parcel'],
   },
   order: {
-    title: 'Every order arrives with its paperwork',
+    title: 'Ordered today. With you tomorrow.',
     steps: [
-      { title: 'It arrives', line: 'Boxed, checked and tagged before it leaves us.' },
-      { title: 'It opens', line: 'The pack sits on top: quote, specification, serial list.' },
-      { title: 'It is yours', line: 'Delivery note and certificates, ready for your records.' },
+      { title: 'Ordered today', line: 'Tell us what, how many and by when. We source it from every major supplier with stock.' },
+      { title: 'With you tomorrow', line: 'Next-day delivery across the UK, checked and boxed before it leaves us.' },
+      { title: 'Paid in 30 days', line: '30-day credit for approved accounts, and your old kit collected for recycling.' },
     ],
-    note: 'Illustrative. The real pack contents are to be confirmed with the client.',
+    note: 'UK based, with bulk recycling of old technology built in.',
   },
   promise: {
     line1: 'Send us the quote you hold.',
@@ -72,15 +93,15 @@ export const site = {
   footer: {
     sectors: ['Education', 'Public sector', 'Hospitality', 'Property and business'],
     links: ['How it works', 'Sustainability and recycling', 'Privacy and GDPR', 'Contact'],
+    promises: ['UK based', 'Next-day delivery', '30-day credit for approved accounts', 'Sustainable by design'],
     van: 'obj-van',
   },
   // Builder C (order, promise, footer, easter eggs): interface copy only, no new facts
   uiC: {
-    orderAlt: 'A cardboard parcel opening on a table, with a pack of blank paper lifting out of it',
+    orderAlt: 'A cardboard parcel opening on a table, with the delivery pack lifting out of it',
     promiseAlt: 'A wooden desk beside a sash window with a wire in-tray of papers, a closed laptop, a mug and an angled lamp',
     promiseFile: 'Choose the quote you hold',
     promiseName: 'File chosen:',
-    placeholder: 'Placeholder, to confirm with the client',
     footerQuote: 'Get a quote',
     stamp: 'Received',
   },

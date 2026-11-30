@@ -12,6 +12,7 @@ const sections: [string, () => Promise<{ default: () => void }>][] = [
   ['[data-schools]', () => import('./schools')],
   ['[data-quote]', () => import('./quote')],
   ['[data-order]', () => import('./order')],
+  ['[data-testimonials]', () => import('./testimonials')],
   ['[data-promise]', () => import('./promise')],
   ['[data-footer]', () => import('./footer')],
 ];

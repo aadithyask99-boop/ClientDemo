@@ -17,6 +17,12 @@ const tokens = site.statement.text.split(/\s+/).filter(Boolean).map((t) => {
         </>
       ))}
     </p>
+    <div class="st-range" aria-hidden="true">
+      <div class="st-range-track">
+        {[0, 1].map(() => site.statement.range.map((t) => <span>{t}</span>))}
+      </div>
+    </div>
+    <ul class="sr">{site.statement.range.slice(1).map((t) => <li>{t}</li>)}</ul>
   </div>
 </section>
 
@@ -24,9 +30,17 @@ const tokens = site.statement.text.split(/\s+/).filter(Boolean).map((t) => {
   .st { min-height: 122vh; }
   .st-stick {
     position: sticky; top: 0; min-height: 100svh;
-    display: flex; align-items: center;
-    padding-block: 22vh;
+    display: flex; flex-direction: column; justify-content: center; gap: clamp(36px, 8vh, 84px);
+    padding-block: 15vh 9vh;
   }
+  /* The range: what we supply, drifting slowly under the statement (108's logo row, without any brand marks) */
+  .st-range { overflow: hidden; margin-inline: calc(var(--gutter) * -1); }
+  .st-range-track { display: flex; width: max-content; gap: 0; animation: st-drift 60s linear infinite; }
+  .st-range-track span { font-size: var(--f56); line-height: 1.1; letter-spacing: -0.03em; color: rgba(22,24,27,0.3); white-space: nowrap; display: inline-flex; align-items: center; }
+  .st-range-track span::after { content: ''; width: 0.14em; height: 0.14em; border-radius: 50%; background: var(--b); margin-inline: 0.5em; flex: none; }
+  .st-range-track span:nth-child(12n+1) { color: var(--ink); }
+  @keyframes st-drift { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .st-range-track { animation: none; } }
   .st-text { font-size: var(--f86); line-height: 1.02; max-width: 17.5em; text-wrap: pretty; }
   .st-w { color: var(--ink); }
   .st-sec {
@@ -35,7 +49,7 @@ const tokens = site.statement.text.split(/\s+/).filter(Boolean).map((t) => {
   }
   @media (max-width: 899px) {
     .st { min-height: 120vh; }
-    .st-stick { padding-block: 16vh; }
+    .st-stick { padding-block: 14vh 8vh; }
     .st-text { line-height: 1.04; }
   }
 </style>

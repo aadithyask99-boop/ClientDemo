@@ -28,6 +28,7 @@ export default function initQuoteForms() {
         const field = chip.dataset.field!;
         const opts = data[lists[field]] as string[];
         menu.innerHTML = '';
+        menu.classList.toggle('qs-menu--wide', opts.length > 6);
         opts.forEach((o) => {
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'qs-opt'; b.role = 'option'; b.textContent = o;
@@ -52,6 +53,11 @@ export default function initQuoteForms() {
         (menu.querySelector('[aria-selected="true"]') as HTMLElement | null)?.focus({ preventScroll: true });
       });
     });
+    const chipOf = (f: string) => form.querySelector<HTMLElement>(`.qs-chip[data-field="${f}"]`)!;
+    document.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest?.('[data-product]') as HTMLElement | null;
+      if (t && t.dataset.product && data.products.includes(t.dataset.product)) set('product', t.dataset.product, chipOf('product'));
+    }, true);
     document.addEventListener('click', (e) => { if (open && !menu.contains(e.target as Node)) close(); });
     form.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Escape' && open) { const c = open; close(); c.focus(); } });
     menu.addEventListener('keydown', (e) => {
