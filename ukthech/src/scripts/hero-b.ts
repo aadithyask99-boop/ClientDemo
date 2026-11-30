@@ -9,6 +9,8 @@ export default function init() {
   const panel = root.querySelector<HTMLElement>('[data-hb-panel]')!;
   const words = [...root.querySelectorAll<HTMLElement>('[data-hb-word]')];
   const devs = [...root.querySelectorAll<HTMLElement>('[data-hb-dev]')];
+  const lines = [...root.querySelectorAll<HTMLElement>('[data-hb-line]')];
+  const cards = [...root.querySelectorAll<HTMLElement>('[data-hb-cards]')];
   const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-hb-chip]')];
   const items = site.hero.deviceHero;
   let cur = 0, timer = 0;
@@ -17,6 +19,8 @@ export default function init() {
     cur = (i + items.length) % items.length;
     words.forEach((w, k) => { w.classList.toggle('is-active', k === cur); w.setAttribute('aria-hidden', String(k !== cur)); });
     devs.forEach((d, k) => d.classList.toggle('is-active', k === cur));
+    cards.forEach((c, k) => c.classList.toggle('is-active', k === cur));
+    lines.forEach((l, k) => { l.classList.toggle('is-active', k === cur); l.setAttribute('aria-hidden', String(k !== cur)); });
     chips.forEach((c, k) => { c.classList.toggle('is-active', k === cur); c.setAttribute('aria-pressed', String(k === cur)); });
     root.style.setProperty('--hb-bg', items[cur].bg);
     root.style.setProperty('--hb-fg', items[cur].fg);
@@ -24,6 +28,9 @@ export default function init() {
   const arm = () => { window.clearInterval(timer); if (!reduced) timer = window.setInterval(() => { if (!document.hidden && root.offsetParent) show(cur + 1); }, 4200); };
   chips.forEach((c, i) => c.addEventListener('click', () => { show(i); arm(); }));
   arm();
+  const chipRow = root.querySelector('.hb-chips')!;
+  chipRow.addEventListener('pointerenter', () => window.clearInterval(timer));
+  chipRow.addEventListener('pointerleave', arm);
 
   if (!reduced && finePointer) {
     let tx = 0, ty = 0, x = 0, y = 0, raf = 0;

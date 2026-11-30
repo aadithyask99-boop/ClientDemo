@@ -25,18 +25,18 @@ export const site = {
     lead: 'Tech for',
     trust: ['UK based', 'Next-day delivery', '30-day credit'], // TO_CONFIRM: the client's own claims from its current site
     scenes: [
-      { word: 'Schools', image: 'hero-school', alt: 'An empty school corridor at dusk with a charging trolley of laptops in warm low sun' },
-      { word: 'Hospitals', image: 'hero-ward', alt: 'A curved wooden reception counter in a quiet health building at night' },
-      { word: 'Councils', image: 'hero-council', alt: 'A council service counter in late afternoon light with a laptop and folders' },
-      { word: 'Hotels', image: 'hero-hotel', alt: 'A dark timber hotel front desk with a stool in the evening glow' },
+      { word: 'Schools', image: 'sc-schools', alt: 'A MacBook on a bright study desk with a plant and a notebook' },
+      { word: 'Hospitals', image: 'sc-hospitals', alt: 'A Surface laptop in clean white light' },
+      { word: 'Councils', image: 'sc-councils', alt: 'A Windows business laptop on a white desk' },
+      { word: 'Hotels', image: 'sc-hotels', alt: 'A laptop with a vivid screen by a window' },
     ],
     interval: 5300,
     // Option B (device-led): one real device per sector, turning with the pointer, on a solid colour that changes with the sector
     deviceHero: [
-      { word: 'Schools', image: 'cut-laptop', alt: 'A laptop for the classroom', bg: '#4663ff', fg: '#ffffff' },
-      { word: 'Hospitals', image: 'cut-tablet', alt: 'A tablet for the ward', bg: '#16181b', fg: '#f2f0eb' },
-      { word: 'Councils', image: 'cut-printer', alt: 'A desktop PC for the service desk', bg: '#e6e1d6', fg: '#16181b' },
-      { word: 'Hotels', image: 'cut-headset', alt: 'A headset for the front desk', bg: '#1f2226', fg: '#f2f0eb' },
+      { word: 'Schools', image: 'cut-laptop', alt: 'A laptop for the classroom', bg: '#4663ff', fg: '#ffffff', line: 'Chromebooks, charging and cases for classrooms and whole trusts.', cards: ['Chromebooks for classrooms', 'Tablets and charging', 'Trusts and multi-site orders'] },
+      { word: 'Hospitals', image: 'cut-tablet', alt: 'A tablet for the ward', bg: '#16181b', fg: '#f2f0eb', line: 'Laptops and tablets for wards, clinics and back offices, with old kit collected for recycling.', cards: ['NHS and health', 'Below-threshold purchases', 'Refurbished and recycled'] },
+      { word: 'Councils', image: 'cut-printer', alt: 'A desktop PC for the service desk', bg: '#e6e1d6', fg: '#16181b', line: 'Desktops and laptops for service desks, libraries and depots, priced against the quote you hold.', cards: ['Councils and local government', 'Below-threshold purchases', 'Multi-site roll-outs'] },
+      { word: 'Hotels', image: 'cut-headset', alt: 'A headset for the front desk', bg: '#1f2226', fg: '#f2f0eb', line: 'Front-desk machines, headsets and displays for every site, replaced fast when something fails.', cards: ['Front-desk laptops', 'Tablets and displays', 'Fast replacements'] },
     ],
     cta: 'Get a quote',
     toast: { title: 'Hold a quote already?', line: 'Send it over and we will look.', image: 'promise-desk-alt' },

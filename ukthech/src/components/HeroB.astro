@@ -1,6 +1,7 @@
 ---
 // Hero option B (device-led): the sector word is the headline, one real device sits in front of it and turns with the pointer;
-// the panel colour changes with the sector. The pills below switch sector; it also advances on its own.
+// a line of what we supply that sector sits under the headline, three cards float round the device at different depths,
+// and the panel colour changes with the sector. Pills switch sector; it also advances on its own.
 import { site } from '../data/site';
 const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
 const m = (n: string) => `${base}media/${n}.webp`;
@@ -9,16 +10,27 @@ const first = items[0];
 ---
 <section class="hero-b" data-hero-b id="top-b" aria-label="Introduction" style={`--hb-bg:${first.bg};--hb-fg:${first.fg}`}>
   <div class="hb-panel" data-hb-panel>
-    <h1 class="hb-title" data-hb-title>
-      <span class="hb-lead">{lead}</span>
-      <span class="hb-words">
-        {items.map((it, i) => <span class={`hb-word${i === 0 ? ' is-active' : ''}`} data-hb-word aria-hidden={i === 0 ? 'false' : 'true'}>{it.word}</span>)}
-      </span>
-    </h1>
+    <span class="hb-disc" aria-hidden="true"></span>
+    <div class="hb-head">
+      <h1 class="hb-title" data-hb-title>
+        <span class="hb-lead">{lead}</span>
+        <span class="hb-words">
+          {items.map((it, i) => <span class={`hb-word${i === 0 ? ' is-active' : ''}`} data-hb-word aria-hidden={i === 0 ? 'false' : 'true'}>{it.word}</span>)}
+        </span>
+      </h1>
+      <p class="hb-lines">
+        {items.map((it, i) => <span class={`hb-line${i === 0 ? ' is-active' : ''}`} data-hb-line aria-hidden={i === 0 ? 'false' : 'true'}>{it.line}</span>)}
+      </p>
+    </div>
     <div class="hb-stage" data-hb-stage aria-hidden="true">
       {items.map((it, i) => (
         <div class={`hb-dev${i === 0 ? ' is-active' : ''}`} data-hb-dev data-kind={it.image}>
-          <span class="hb-tilt"><img src={m(it.image)} alt="" decoding="async" loading={i === 0 ? 'eager' : 'lazy'} draggable="false" /></span>
+          <span class="hb-tilt"><img src={m(it.image)} alt="" decoding="async" loading="eager" fetchpriority={i === 0 ? 'high' : 'low'} draggable="false" /></span>
+        </div>
+      ))}
+      {items.map((it, i) => (
+        <div class={`hb-cards${i === 0 ? ' is-active' : ''}`} data-hb-cards>
+          {[...it.cards, trust[Math.min(i, trust.length - 1)]].map((c, k) => <span class={`hb-card hb-card--${k + 1}`}>{c}</span>)}
         </div>
       ))}
     </div>
@@ -30,14 +42,13 @@ const first = items[0];
       </div>
       <div class="hb-cta-row">
         <button type="button" class="btn hb-cta" data-open-quote>{site.hero.cta}</button>
-        <p class="hb-trust">{trust.join(' · ')}</p>
       </div>
     </div>
   </div>
 </section>
 
 <style is:global>
-  .hero-b { position: relative; height: 100svh; min-height: 600px; padding: var(--frame); background: var(--g); display: none; }
+  .hero-b { position: relative; height: 100svh; min-height: 620px; padding: var(--frame); background: var(--g); display: none; }
   html[data-hero="b"] .hero-b { display: block; }
   html[data-hero="b"] .hero { display: none; }
 
@@ -45,23 +56,51 @@ const first = items[0];
     position: relative; height: 100%; border-radius: var(--r); overflow: hidden; isolation: isolate;
     background: var(--hb-bg); color: var(--hb-fg); transition: background-color 0.7s var(--ease), color 0.7s var(--ease);
     --rx: 0deg; --ry: 0deg; --tx: 0px; --ty: 0px; --px: 0px;
+    --soft: color-mix(in srgb, var(--hb-fg) 9%, var(--hb-bg));
   }
-  .hb-title { position: absolute; left: var(--gutter); top: clamp(96px, 14vh, 150px); z-index: 1; margin: 0; font-weight: 400; letter-spacing: -0.055em; line-height: 0.86; display: flex; flex-direction: column; transform: translateX(var(--px)); will-change: transform; }
-  .hb-lead { font-size: clamp(30px, 4vw, 60px); letter-spacing: -0.035em; opacity: 0.72; margin-bottom: 0.1em; }
-  .hb-words { display: grid; font-size: clamp(76px, 15.5vw, 236px); }
+  /* A solid disc behind the device gives it a stage and fills the corner */
+  .hb-disc { position: absolute; z-index: 0; right: -9vw; bottom: -30svh; width: min(64vw, 118svh); aspect-ratio: 1; border-radius: 50%; background: var(--soft); transition: background-color 0.7s var(--ease); transform: translate(calc(var(--px) * -0.6), 0); }
+
+  .hb-head { position: absolute; left: var(--gutter); top: clamp(92px, 13.5svh, 140px); z-index: 1; width: min(58vw, 880px); transform: translateX(var(--px)); will-change: transform; }
+  .hb-title { margin: 0; font-weight: 400; letter-spacing: -0.055em; line-height: 0.86; display: flex; flex-direction: column; }
+  .hb-lead { font-size: clamp(28px, 3.6vw, 56px); letter-spacing: -0.035em; opacity: 0.72; margin-bottom: 0.1em; }
+  .hb-words { display: grid; font-size: clamp(72px, min(14vw, 22svh), 220px); }
   .hb-word { grid-area: 1 / 1; opacity: 0; transform: translateY(40%); filter: blur(10px); transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), filter 0.6s var(--ease); }
   .hb-word.is-active { opacity: 1; transform: none; filter: none; }
+  .hb-lines { display: grid; margin: clamp(18px, 3svh, 32px) 0 0; max-width: 21em; font-size: clamp(19px, 1.9vw, 28px); line-height: 1.22; letter-spacing: -0.02em; }
+  .hb-line { grid-area: 1 / 1; opacity: 0; transform: translateY(14px); transition: opacity 0.5s var(--ease) 0.1s, transform 0.7s var(--ease) 0.1s; }
+  .hb-line.is-active { opacity: 0.92; transform: none; }
 
-  /* The device sits in front of the headline and overlaps its lower edge */
+  /* The device sits in front of the headline's lower edge, the cards sit round it */
   .hb-stage { position: absolute; inset: 0; z-index: 2; perspective: 1400px; pointer-events: none; }
-  .hb-dev { position: absolute; right: 3vw; bottom: 5svh; width: min(60vw, 900px); display: grid; place-items: end center; opacity: 0; transform: translateY(60px) scale(0.92); transition: opacity 0.6s var(--ease), transform 0.9s var(--ease); }
+  .hb-dev { position: absolute; right: calc(var(--gutter) + 1vw); bottom: 6svh; width: min(58vw, 880px, 112svh); display: grid; place-items: end center; opacity: 0; transform: translateY(60px) scale(0.92); transition: opacity 0.6s var(--ease), transform 0.9s var(--ease); }
   .hb-dev.is-active { opacity: 1; transform: none; }
-  .hb-dev[data-kind="cut-tablet"] { width: min(46vw, 700px); }
-  .hb-dev[data-kind="cut-headset"] { width: min(38vw, 580px); }
-  .hb-dev[data-kind="cut-printer"] { width: min(58vw, 860px); }
+  .hb-dev[data-kind="cut-tablet"] { width: min(44vw, 680px, 100svh); }
+  .hb-dev[data-kind="cut-headset"] { width: min(36vw, 560px, 90svh); }
+  .hb-dev[data-kind="cut-printer"] { width: min(55vw, 840px, 112svh); }
   .hb-tilt { display: block; width: 100%; transform: translate3d(var(--tx), var(--ty), 0) rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; will-change: transform; animation: hb-float 7s ease-in-out infinite; }
-  .hb-tilt img { display: block; width: 100%; height: auto; filter: drop-shadow(0 44px 40px rgba(0, 0, 0, 0.32)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18)); user-select: none; }
+  .hb-tilt img { display: block; width: 100%; height: auto; filter: drop-shadow(0 44px 40px rgba(0, 0, 0, 0.3)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16)); user-select: none; }
   @keyframes hb-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+
+  .hb-cards { position: absolute; inset: 0; pointer-events: none; }
+  .hb-card {
+    position: absolute; display: inline-flex; align-items: center; gap: 10px; padding: 0.7em 1.15em 0.75em; border-radius: 18px;
+    font-size: clamp(16px, 1.35vw, 20px); letter-spacing: -0.015em; line-height: 1.1; white-space: nowrap;
+    background: color-mix(in srgb, var(--hb-bg) 80%, var(--hb-fg) 20%); color: var(--hb-fg);
+    box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.4); opacity: 0; transform: translateY(18px) scale(0.96);
+    transition: opacity 0.5s var(--ease), transform 0.8s var(--ease), background-color 0.7s var(--ease);
+  }
+  .hb-card::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--hb-fg); flex: none; opacity: 0.9; }
+  .hb-card--4::before { background: #7f93ff; }
+  .hb-cards.is-active .hb-card { opacity: 1; transform: translate(calc(var(--tx) * var(--k, 1)), calc(var(--ty) * var(--k, 1))); }
+  .hb-cards.is-active .hb-card--1 { transition-delay: 0.15s, 0.15s, 0s; }
+  .hb-cards.is-active .hb-card--2 { transition-delay: 0.25s, 0.25s, 0s; }
+  .hb-cards.is-active .hb-card--3 { transition-delay: 0.35s, 0.35s, 0s; }
+  .hb-cards.is-active .hb-card--4 { transition-delay: 0.45s, 0.45s, 0s; }
+  .hb-card--1 { --k: 2.4; right: calc(var(--gutter) + 3vw); top: max(15svh, 124px); }
+  .hb-card--2 { --k: 1.6; left: 33vw; top: 57svh; }
+  .hb-card--3 { --k: 2.8; right: calc(var(--gutter) + 1vw); top: max(27svh, 176px); }
+  .hb-card--4 { --k: 1.2; left: 24vw; bottom: 6svh; }
 
   .hb-foot { position: absolute; left: var(--gutter); bottom: clamp(24px, 4.4svh, 48px); z-index: 3; display: grid; gap: 22px; }
   .hb-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -73,21 +112,22 @@ const first = items[0];
   .hb-chip:hover { opacity: 1; transform: translateY(-2px); }
   .hb-chip.is-active { opacity: 1; background: var(--hb-fg); color: var(--hb-bg); border-color: var(--hb-fg); }
   .hb-cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; }
-  .hb-cta { background: var(--w); color: var(--ink); }
-  .hero-b .hb-panel[style] .hb-cta { background: var(--hb-fg); color: var(--hb-bg); }
-  .hb-trust { font-size: 18px; letter-spacing: -0.01em; opacity: 0.85; margin: 0; }
+  .hb-cta, .hero-b .hb-cta { background: var(--hb-fg); color: var(--hb-bg); transition: background-color 0.7s var(--ease), color 0.7s var(--ease), transform var(--t) var(--ease); }
 
+  @media (max-width: 1099px) { .hb-card--2, .hb-card--4 { display: none; } }
   @media (max-width: 899px) {
-    .hero-b { min-height: 640px; }
-    .hb-title { top: 92px; }
+    .hero-b { min-height: 680px; }
+    .hb-head { top: 88px; width: calc(100% - 2 * var(--gutter)); }
     .hb-words { font-size: clamp(60px, 21vw, 110px); }
+    .hb-lines { font-size: 18px; max-width: 18em; margin-top: 14px; }
+    .hb-card { display: none; }
+    .hb-disc { right: -30vw; bottom: -12svh; width: 130vw; }
     .hb-dev, .hb-dev[data-kind] { right: 50%; margin-right: -46vw; width: 92vw; bottom: 30svh; }
-    .hb-dev[data-kind="cut-tablet"] { width: 70vw; margin-right: -35vw; }
-    .hb-dev[data-kind="cut-headset"] { width: 58vw; margin-right: -29vw; }
-    .hb-trust { display: none; }
+    .hb-dev[data-kind="cut-tablet"] { width: 66vw; margin-right: -33vw; }
+    .hb-dev[data-kind="cut-headset"] { width: 54vw; margin-right: -27vw; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hb-tilt { animation: none; }
-    .hb-word, .hb-dev, .hb-panel { transition: none; }
+    .hb-word, .hb-line, .hb-dev, .hb-panel, .hb-card, .hb-disc { transition: none; }
   }
 </style>
