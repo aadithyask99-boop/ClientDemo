@@ -27,7 +27,7 @@ const tel = c.phone.replace(/[^\d+]/g, '');
         {f.sectors.map((s) => <li><a href="#">{s}</a></li>)}
       </ul>
       <ul class="foot-list">
-        {f.links.map((s) => <li><a href="#">{s}</a></li>)}
+        {f.links.map((s) => <li><a href={s === 'Photo credits' ? `${(import.meta.env.BASE_URL || '/').replace(/\/?$/, '/')}credits.html` : '#'}>{s}</a></li>)}
       </ul>
     </nav>
   </div>

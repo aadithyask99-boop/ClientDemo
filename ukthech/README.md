@@ -25,6 +25,8 @@ All in `src/data/site.ts`, marked TO_CONFIRM: the named contact and photo, the d
 3. Keep scrolling or pushing at the very bottom (touch: overscroll): a delivery van crosses the footer and leaves a parcel by the wordmark. One subtle hint pulse appears by the phone number after 8 seconds idle, once per session.
 
 ## Media
+The 14 supplier-tile photographs (`sup-*.webp`) are real photographs from Unsplash (free to use under the Unsplash licence, no attribution required but given anyway): photographers and links are listed in `public/credits.html`, linked from the footer as 'Photo credits', and in `generated/unsplash/credits.json`. Replace them with the client's own or manufacturer press photography when supplied.
+
 All photographs are generated stills (Google Flow, Nano Banana 2.1) of places and objects only: no people, no logos, no legible text. They are the 1376 px previews, because the 2K downloads could not be retrieved, so at full width they are upscaled about 1.1x and slightly soft. Replace them with the 2K downloads from the same Flow project (`public/media/*.webp`, same names) before showing the client. The device cards (`dev-*.webp`) and the four quote-cloud cutouts (`cut-*.webp`, made from studio-background shots with a background-removal model) come from a second Flow project; hero, desk and parcel scenes from the first. Generated imagery is for concept review; real client photography replaces it when supplied.
 
 ## Checks run

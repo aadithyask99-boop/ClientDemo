@@ -15,6 +15,7 @@ const s = site.suppliers;
     <ul class="su-grid" data-grid>
       {s.items.map((it) => (
         <li class="su-tile" data-tile>
+          <span class="su-photo"><img src={`${base}media/${it.photo}.webp`} alt="" width="1000" height="700" loading="lazy" decoding="async" draggable="false" /></span>
           <span class="su-logo"><img src={`${base}logos/${it.logo}.svg`} alt={it.name} loading="lazy" decoding="async" draggable="false" /></span>
           <span class="su-line">{it.line}</span>
         </li>
@@ -38,15 +39,18 @@ const s = site.suppliers;
   .su-grid { list-style: none; margin: clamp(36px, 4.4vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
   .su-tile {
     position: relative; background: var(--w); color: var(--ink); border-radius: 20px;
-    padding: clamp(18px, 1.8vw, 28px); min-height: clamp(150px, 13vw, 190px);
-    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    padding: clamp(10px, 1vw, 14px) clamp(10px, 1vw, 14px) clamp(16px, 1.5vw, 22px); min-height: clamp(150px, 13vw, 190px);
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; overflow: hidden;
     transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
   }
+  .su-photo { display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #ece8df; }
+  .su-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .su-logo, .su-line { padding-inline: clamp(8px, 0.8vw, 12px); }
   .su-logo { display: flex; align-items: center; height: clamp(40px, 3.6vw, 54px); }
   .su-logo img { display: block; max-width: 74%; max-height: 100%; width: auto; height: 100%; object-fit: contain; object-position: left center; filter: grayscale(1); opacity: 0.78; transition: filter 0.4s var(--ease), opacity 0.4s var(--ease); }
   .su-line { font-size: 16px; line-height: 1.3; color: rgba(22, 24, 27, 0.82); }
 
-  .su-tile--cta { background: var(--b); color: var(--w); justify-content: flex-start; gap: 10px; }
+  .su-tile--cta { background: var(--b); color: var(--w); justify-content: flex-start; gap: 10px; padding: clamp(18px, 1.8vw, 28px); }
   .su-cta-name { font-size: var(--f35); line-height: 1.05; letter-spacing: -0.03em; }
   .su-cta-line { font-size: 16px; line-height: 1.3; }
   .su-cta { margin-top: auto; align-self: flex-start; background: var(--w); color: var(--ink); font-size: 16px; padding: 0.7em 1.15em; }
@@ -54,6 +58,7 @@ const s = site.suppliers;
   @media (hover: hover) and (pointer: fine) {
     .su-tile:not(.su-tile--cta):hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(22, 24, 27, 0.35); }
     .su-tile:hover .su-logo img { filter: none; opacity: 1; }
+    .su-tile:hover .su-photo img { transform: scale(1.05); }
     .su-cta { cursor: pointer; }
   }
   /* Touch has no hover: show the colours */
@@ -63,7 +68,7 @@ const s = site.suppliers;
   @media (max-width: 599px) {
     .su-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .su-title { font-size: clamp(34px, 9.5vw, 44px); }
-    .su-tile { min-height: 132px; }
+    .su-tile { min-height: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .su-tile, .su-logo img { transition: none; } }
 </style>
