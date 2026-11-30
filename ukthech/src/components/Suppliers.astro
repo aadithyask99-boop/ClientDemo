@@ -1,0 +1,69 @@
+---
+// Every major supplier: the market's manufacturers as one calm grid of white tiles on paper. Logos sit grey and take their own colour
+// on hover; each tile names what we supply from them. The last tile is the way in for anything not listed.
+import { site } from '../data/site';
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+const s = site.suppliers;
+---
+<section class="stage stage--paper su" data-suppliers id="suppliers" aria-labelledby="su-title">
+  <div class="su-in">
+    <h2 class="display su-title" id="su-title">
+      <span class="su-ln"><span class="su-li" data-sline>{s.title}</span></span>
+      <span class="su-ln dim"><span class="su-li" data-sline>{s.sub}</span></span>
+    </h2>
+    <ul class="su-grid" data-grid>
+      {s.items.map((it) => (
+        <li class="su-tile" data-tile>
+          <span class="su-logo"><img src={`${base}logos/${it.logo}.svg`} alt={it.name} loading="lazy" decoding="async" draggable="false" /></span>
+          <span class="su-line">{it.line}</span>
+        </li>
+      ))}
+      <li class="su-tile su-tile--cta" data-tile>
+        <span class="su-cta-name">{s.cta.name}</span>
+        <span class="su-cta-line">{s.cta.line}</span>
+        <button type="button" class="btn su-cta" data-open-quote>{s.cta.button}</button>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  .su { padding-block: clamp(72px, 9vw, 140px); overflow: hidden; }
+  .su-in { padding-inline: var(--gutter); }
+  .su-title { font-size: var(--f56); line-height: 1.04; letter-spacing: -0.035em; }
+  .su-ln { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  .su-li { display: block; }
+
+  .su-grid { list-style: none; margin: clamp(36px, 4.4vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .su-tile {
+    position: relative; background: var(--w); color: var(--ink); border-radius: 20px;
+    padding: clamp(18px, 1.8vw, 28px); min-height: clamp(150px, 13vw, 190px);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .su-logo { display: flex; align-items: center; height: clamp(40px, 3.6vw, 54px); }
+  .su-logo img { display: block; max-width: 74%; max-height: 100%; width: auto; height: 100%; object-fit: contain; object-position: left center; filter: grayscale(1); opacity: 0.78; transition: filter 0.4s var(--ease), opacity 0.4s var(--ease); }
+  .su-line { font-size: 16px; line-height: 1.3; color: rgba(22, 24, 27, 0.82); }
+
+  .su-tile--cta { background: var(--b); color: var(--w); justify-content: flex-start; gap: 10px; }
+  .su-cta-name { font-size: var(--f35); line-height: 1.05; letter-spacing: -0.03em; }
+  .su-cta-line { font-size: 16px; line-height: 1.3; }
+  .su-cta { margin-top: auto; align-self: flex-start; background: var(--w); color: var(--ink); font-size: 16px; padding: 0.7em 1.15em; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .su-tile:not(.su-tile--cta):hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(22, 24, 27, 0.35); }
+    .su-tile:hover .su-logo img { filter: none; opacity: 1; }
+    .su-cta { cursor: pointer; }
+  }
+  /* Touch has no hover: show the colours */
+  @media (hover: none) { .su-logo img { filter: none; opacity: 1; } }
+
+  @media (max-width: 1099px) { .su-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 599px) {
+    .su-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .su-title { font-size: clamp(34px, 9.5vw, 44px); }
+    .su-tile { min-height: 132px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .su-tile, .su-logo img { transition: none; } }
+</style>

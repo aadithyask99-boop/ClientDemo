@@ -74,14 +74,55 @@ export const site = {
     confirm: 'Thank you. Here is your request, ready to send:',
     objects: ['cut-laptop', 'cut-headset', 'cut-tablet', 'cut-printer'],
   },
-  order: {
-    title: 'Ordered today. With you tomorrow.',
-    steps: [
-      { title: 'Ordered today', line: 'Tell us what, how many and by when. We source it from every major supplier with stock.' },
-      { title: 'With you tomorrow', line: 'Next-day delivery across the UK, checked and boxed before it leaves us.' },
-      { title: 'Paid in 30 days', line: '30-day credit for approved accounts, and your old kit collected for recycling.' },
+  suppliers: {
+    title: 'Every major supplier.',
+    sub: 'One quote, one invoice.',
+    cta: { name: 'Not on the list?', line: 'If it exists, we can source it.', button: 'Ask us' },
+    items: [
+      { name: 'Apple', logo: 'apple', line: 'MacBook and iPad' },
+      { name: 'Dell', logo: 'dell', line: 'Latitude and OptiPlex' },
+      { name: 'HP', logo: 'hp', line: 'EliteBook and ProBook' },
+      { name: 'Lenovo', logo: 'lenovo', line: 'ThinkPad and ThinkCentre' },
+      { name: 'Microsoft', logo: 'microsoft', line: 'Surface and Windows' },
+      { name: 'Samsung', logo: 'samsung', line: 'Galaxy Tab and displays' },
+      { name: 'Acer', logo: 'acer', line: 'Chromebook and TravelMate' },
+      { name: 'ASUS', logo: 'asus', line: 'ExpertBook and Chromebook' },
+      { name: 'Google', logo: 'google', line: 'Chromebook and Workspace' },
+      { name: 'Cisco', logo: 'cisco', line: 'Networking and Webex' },
+      { name: 'Logitech', logo: 'logitech', line: 'Headsets and webcams' },
+      { name: 'Epson', logo: 'epson', line: 'Projectors and printers' },
+      { name: 'Canon', logo: 'canon', line: 'Printers and scanners' },
+      { name: 'Brother', logo: 'brother', line: 'Printers and labels' },
     ],
-    note: 'UK based, with bulk recycling of old technology built in.',
+  },
+  process: {
+    title: 'How an order works.',
+    sub: 'From request to invoice.',
+    steps: [
+      { title: 'Send your request', line: 'Tell us what, how many and by when. A person picks it up and comes back with a price.' },
+      { title: 'We price it against yours', line: 'Send the quote you already hold and we try to beat it, line by line.' },
+      { title: 'Raise your purchase order', line: 'We take purchase orders from schools, trusts, councils and companies, and confirm each one.' },
+      { title: 'Delivered to every site', line: 'Next-day delivery across the UK, split by site, checked and boxed before it leaves.' },
+      { title: 'Paid in 30 days', line: '30-day credit for approved accounts. Your old kit is collected for recycling.' },
+    ],
+    docs: {
+      request: { title: 'Your request', rows: [['Item', 'Chromebooks'], ['Quantity', '30'], ['Needed by', 'Before September'], ['Deliver to', '3 sites']], note: 'Sent in under a minute. A person replies with a price.' },
+      compare: {
+        title: 'Price against yours', held: 'The quote you hold', heldShort: 'Your quote', heldTotal: '£8,670', ours: 'UK Thech', oursTotal: '£8,130', saving: 'You save £540',
+        lines: [['30 Chromebooks', '£289 each', '£271 each'], ['Delivery to 3 sites', 'Extra', 'Included']], note: 'Prices exclude VAT.',
+      },
+      po: {
+        title: 'Purchase order PO-20418',
+        rows: [['Buyer', 'Oakfield Learning Trust'], ['Supplier', 'UK Thech'], ['Order', '30 Chromebooks, £8,130'], ['Terms', '30 days from invoice']],
+        sign: 'Authorised by the Trust office', stamp: 'Accepted',
+      },
+      delivery: {
+        title: 'Delivery note', ref: 'For PO-20418, split by site',
+        sites: [{ name: 'Main office', qty: '10 units' }, { name: 'North campus', qty: '12 units' }, { name: 'South campus', qty: '8 units' }],
+        when: 'Delivered tomorrow, signed for at every site',
+      },
+      invoice: { title: 'Invoice INV-20418', rows: [['Order', 'PO-20418'], ['Issued', '4 November'], ['Due', '4 December']], amount: '£8,130', due: 'Due in 30 days', start: 'Day 0', end: 'Day 30' },
+    },
   },
   promise: {
     line1: 'Send us the quote you hold.',
