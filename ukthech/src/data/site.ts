@@ -72,7 +72,7 @@ export const site = {
     whens: ['this month', 'next month', 'before September', 'later this year'],
     defaults: { product: 'Chromebooks', quantity: '30', when: 'before September' },
     confirm: 'Thank you. Here is your request, ready to send:',
-    objects: ['cut-chromebooks', 'cut-trolley', 'cut-tablets', 'cut-parcel'],
+    objects: ['cut-laptop', 'cut-headset', 'cut-tablet', 'cut-printer'],
   },
   order: {
     title: 'Ordered today. With you tomorrow.',
