@@ -47,7 +47,7 @@ const items = t.items.map((it) => {
   .tm-grid { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
   .tm-item:nth-child(3n + 2) { margin-top: 64px; }
   .tm-item:nth-child(n + 4) { margin-top: 20px; }
-  .tm-item:nth-child(5) { margin-top: 84px; }
+  .tm-item:nth-child(3n + 2):nth-child(n + 4) { margin-top: 84px; }
   .tm-card {
     position: relative; margin: 0; background: var(--w); color: var(--ink); border-radius: var(--r);
     padding: clamp(22px, 2.2vw, 32px);
