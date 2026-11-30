@@ -53,7 +53,7 @@ const first = items[0];
   html[data-hero="b"] .hero { display: none; }
 
   .hb-panel {
-    position: relative; height: 100%; border-radius: var(--r); overflow: hidden; isolation: isolate;
+    position: relative; height: 100%; border-radius: var(--r); overflow: clip; isolation: isolate;
     background: var(--hb-bg); color: var(--hb-fg); transition: background-color 0.7s var(--ease), color 0.7s var(--ease);
     --rx: 0deg; --ry: 0deg; --tx: 0px; --ty: 0px; --px: 0px;
     --soft: color-mix(in srgb, var(--hb-fg) 9%, var(--hb-bg));
@@ -76,7 +76,7 @@ const first = items[0];
   .hb-dev { position: absolute; right: calc(var(--gutter) + 1vw); bottom: 6svh; width: min(58vw, 880px, 112svh); display: grid; place-items: end center; opacity: 0; transform: translateY(60px) scale(0.92); transition: opacity 0.6s var(--ease), transform 0.9s var(--ease); }
   .hb-dev.is-active { opacity: 1; transform: none; }
   .hb-dev[data-kind="cut-tablet"] { width: min(44vw, 680px, 100svh); }
-  .hb-dev[data-kind="cut-headset"] { width: min(36vw, 560px, 90svh); }
+  .hb-dev[data-kind="cutb-headset"] { width: min(34vw, 540px, 88svh); }
   .hb-dev[data-kind="cut-printer"] { width: min(55vw, 840px, 112svh); }
   .hb-tilt { display: block; width: 100%; transform: translate3d(var(--tx), var(--ty), 0) rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; will-change: transform; animation: hb-float 7s ease-in-out infinite; }
   .hb-tilt img { display: block; width: 100%; height: auto; filter: drop-shadow(0 44px 40px rgba(0, 0, 0, 0.3)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16)); user-select: none; }
@@ -124,7 +124,7 @@ const first = items[0];
     .hb-disc { right: -30vw; bottom: -12svh; width: 130vw; }
     .hb-dev, .hb-dev[data-kind] { right: 50%; margin-right: -46vw; width: 92vw; bottom: 30svh; }
     .hb-dev[data-kind="cut-tablet"] { width: 66vw; margin-right: -33vw; }
-    .hb-dev[data-kind="cut-headset"] { width: 54vw; margin-right: -27vw; }
+    .hb-dev[data-kind="cutb-headset"] { width: 54vw; margin-right: -27vw; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hb-tilt { animation: none; }
