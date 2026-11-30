@@ -1,4 +1,79 @@
 ---
-// STUB: replaced by the builder
+// Kind words: 108's testimonials, on paper so the long dark run is broken. Two large white cards, the second set lower.
+// The quote is split into word spans here so the text is complete without JavaScript; a scrub brightens them word by word.
+import { site } from '../data/site';
+
+const t = site.testimonials;
+const items = t.items.map((it) => {
+  const text = it.text.replace(/\{brand\}/g, site.brand.name);
+  return { ...it, text, words: text.split(/\s+/).filter(Boolean), initial: it.name.trim().charAt(0).toUpperCase() };
+});
 ---
-<section data-testimonials class="stage stage--dark"><p style="padding:40px">Testimonials stub</p></section>
+<section class="stage stage--paper tm" data-testimonials id="words" aria-labelledby="tm-title">
+  <div class="tm-in">
+    <h2 class="display tm-title" id="tm-title">
+      <span class="tm-ln"><span class="tm-li" data-tline>{t.title}</span></span>
+      <span class="tm-ln dim"><span class="tm-li" data-tline>{t.sub}</span></span>
+    </h2>
+    <ul class="tm-grid">
+      {items.map((it) => (
+        <li class="tm-item" data-item>
+          <figure class="tm-card" data-card>
+            <span class="tm-mark" data-mark aria-hidden="true">&ldquo;</span>
+            <figcaption class="tm-who">
+              <span class="tm-av" data-av aria-hidden="true">{it.initial}</span>
+              <span class="tm-id">
+                <span class="tm-name">{it.name}</span>
+                <span class="tm-role">{it.role}</span>
+              </span>
+            </figcaption>
+            <blockquote class="tm-q">
+              <p data-quote>{it.words.map((w, i) => (<><span class="tm-w" data-w>{w}</span>{i < it.words.length - 1 ? ' ' : ''}</>))}</p>
+            </blockquote>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  .tm { padding-block: clamp(72px, 9vw, 140px); overflow: hidden; }
+  .tm-in { padding-inline: var(--gutter); }
+  .tm-title { font-size: var(--f56); line-height: 1.04; letter-spacing: -0.035em; }
+  .tm-ln { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  .tm-li { display: block; }
+
+  .tm-grid { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .tm-item:nth-child(2) { margin-top: 64px; }
+  .tm-card {
+    position: relative; margin: 0; background: var(--w); color: var(--ink); border-radius: var(--r);
+    padding: clamp(26px, 2.8vw, 40px);
+    display: flex; flex-direction: column; gap: clamp(28px, 3.2vw, 48px);
+    transition: transform 0.4s var(--ease);
+  }
+  .tm-mark {
+    position: absolute; top: clamp(8px, 1vw, 14px); right: clamp(22px, 2.6vw, 38px);
+    font-size: clamp(88px, 8.4vw, 120px); line-height: 1; font-weight: 600; color: var(--b); pointer-events: none; user-select: none;
+  }
+  .tm-who { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
+  .tm-av {
+    flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--g); color: var(--p);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 400; letter-spacing: -0.02em; line-height: 1;
+  }
+  .tm-id { display: flex; flex-direction: column; gap: 2px; }
+  .tm-name { font-size: var(--f20); font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
+  .tm-role { font-size: 16px; line-height: 1.3; color: rgba(22, 24, 27, 0.6); }
+  .tm-q { margin: 0; }
+  .tm-q p { font-size: var(--f35); line-height: 1.2; letter-spacing: -0.025em; font-weight: 400; text-wrap: pretty; }
+
+  @media (hover: hover) and (pointer: fine) { .tm-card:hover { transform: translateY(-4px); } }
+
+  @media (max-width: 899px) {
+    .tm-grid { grid-template-columns: 1fr; }
+    .tm-item:nth-child(2) { margin-top: 0; }
+    .tm-title { font-size: clamp(34px, 9.5vw, 44px); }
+    .tm-mark { font-size: 84px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tm-card { transition: none; } }
+</style>
