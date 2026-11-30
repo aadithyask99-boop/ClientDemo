@@ -63,6 +63,10 @@ export const site = {
     items: [
       { name: 'John', role: 'CEO', text: '{brand} helped us find the perfect laptops for our team. Their personalized approach made all the difference.' },
       { name: 'Sarah', role: 'IT Manager', text: 'The customization options at {brand} allowed us to create tech solutions that perfectly align with our business needs' },
+      { name: 'Priya', role: 'Head of IT, academy trust', text: 'We needed 200 Chromebooks across five schools by the first week of term. One quote, one order, and every box arrived labelled for the right site.' },
+      { name: 'Mark', role: 'Finance Director, property group', text: 'They beat the quote we were holding by a clear margin, and the 30-day terms fitted our accounts process without any chasing.' },
+      { name: 'Helen', role: 'Practice Manager, health centre', text: 'Laptops for three surgeries, checked and boxed before they left, and our old machines collected for recycling. It was the easiest refresh we have done.' },
+      { name: 'Tom', role: 'Operations Manager, hotel group', text: 'Tablets and front-desk machines for four hotels, delivered next day. Someone always picked up the phone, which is rare with a supplier.' },
     ],
   },
   quote: {
