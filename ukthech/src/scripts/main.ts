@@ -6,7 +6,6 @@ import initQuoteForms from './quoteform';
 const sections: [string, () => Promise<{ default: () => void }>][] = [
   ['[data-loader]', () => import('./loader')],
   ['[data-nav]', () => import('./nav')],
-  ['[data-hero]', () => import('./hero')],
   ['[data-hero-b]', () => import('./hero-b')],
   ['[data-sheet]', () => import('./sheet')],
   ['[data-statement]', () => import('./statement')],

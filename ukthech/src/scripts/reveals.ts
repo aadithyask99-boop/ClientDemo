@@ -1,6 +1,6 @@
 // Scrubbed reveals and drifts for the quieter parts of the page, so no section sits still.
 // Animates wrappers (li, headline words), never links or buttons, so CSS hover transforms keep working.
-import { gsap, reduced, desktop } from './core';
+import { gsap, reduced } from './core';
 
 // Split a text node tree of an element into word spans (keeps the existing span structure, e.g. the dimmed second line)
 function splitWords(root: HTMLElement): HTMLElement[] {
@@ -56,16 +56,4 @@ export default function init() {
   const parts = gsap.utils.toArray<HTMLElement>('[data-quote] .qs-sentence > *');
   if (parts.length) gsap.fromTo(parts, { opacity: 0.12 }, { opacity: 1, ease: 'none', stagger: 0.25, scrollTrigger: { trigger: '[data-quote]', start: 'top 80%', end: 'top 25%', scrub: 0.6 } });
 
-  if (!desktop()) return;
-
-  // Hero: as you scroll out, each piece drifts at its own speed (thumbnails, lead line, scene word, button)
-  const hero = document.querySelector<HTMLElement>('[data-hero]');
-  if (hero) {
-    const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
-    const drift = (sel: string, y: number, extra: gsap.TweenVars = {}) => gsap.utils.toArray<HTMLElement>(sel, hero).forEach((el, i) => gsap.to(el, { y: y - i * 6, ease: 'none', ...extra, scrollTrigger: st }));
-    drift('.hero-thumbs > *', 46, { opacity: 0.25 });
-    drift('.hero-lead', -38);
-    drift('.hero-words', -84);
-    drift('.hero-toast', -26);
-  }
 }

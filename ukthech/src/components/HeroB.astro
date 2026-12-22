@@ -8,7 +8,7 @@ const m = (n: string) => `${base}media/${n}.webp`;
 const { lead, deviceHero: items, trust } = site.hero;
 const first = items[0];
 ---
-<section class="hero-b" data-hero-b id="top-b" aria-label="Introduction" style={`--hb-bg:${first.bg};--hb-fg:${first.fg}`}>
+<section class="hero-b" data-hero-b id="top" aria-label="Introduction" style={`--hb-bg:${first.bg};--hb-fg:${first.fg}`}>
   <div class="hb-panel" data-hb-panel>
     <span class="hb-disc" aria-hidden="true"></span>
     <div class="hb-head">
@@ -48,9 +48,7 @@ const first = items[0];
 </section>
 
 <style is:global>
-  .hero-b { position: relative; height: 100svh; min-height: 620px; padding: var(--frame); background: var(--g); display: none; }
-  html[data-hero="b"] .hero-b { display: block; }
-  html[data-hero="b"] .hero { display: none; }
+  .hero-b { position: relative; height: 100svh; min-height: 620px; padding: var(--frame); background: var(--g); }
 
   .hb-panel {
     position: relative; height: 100%; border-radius: var(--r); overflow: clip; isolation: isolate;
