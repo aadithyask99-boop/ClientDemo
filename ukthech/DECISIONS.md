@@ -1,4 +1,4 @@
-# TES homepage: decisions (single source of truth for every helper)
+# Acorva homepage: decisions (single source of truth for every helper)
 
 Folder `ukthech/`, branch `claude/funny-bohr-47vcsq`, Astro + GSAP + Lenis, plain CSS, static. Plan and reasoning: `.claude/skills/design-craft/references/clients/uk-thech.md`. Read `.claude/skills/design-craft/references/owner-taste.md` and the hard rules in `.claude/skills/design-craft/SKILL.md` section 4 before touching anything.
 
@@ -6,7 +6,7 @@ Folder `ukthech/`, branch `claude/funny-bohr-47vcsq`, Astro + GSAP + Lenis, plai
 Replicate-and-extend of the homepage of https://108.supply/ (the owner approved it for this client). Study captures: `/home/user/ClientDemo/captures/108supply/` (desktop strips, scroll sheet, report.md) and hand screenshots in the session scratchpad `study/s108/`. Two borrowed moments from primeasialeather.com: the card hover that swaps the picture for a close-up, and the cursor-lit footer. Owner approved the plan ("go", fine with all recommendations).
 
 ## Client and goal
-UK B2B supplier of laptops and hardware to schools, NHS and councils, hospitality, property. Sells by quote, no catalogue. Must look premium and trustworthy, not like an eBay or Amazon reseller. Needs from a buyer: what product, how many, by when. Education is Chromebook-heavy. Brand is being renamed: use the working wordmark "TES" in `src/data/site.ts` as a clearly labelled placeholder. All content lives in `src/data/site.ts`.
+UK B2B supplier of laptops and hardware to schools, NHS and councils, hospitality, property. Sells by quote, no catalogue. Must look premium and trustworthy, not like an eBay or Amazon reseller. Needs from a buyer: what product, how many, by when. Education is Chromebook-heavy. The company name is Acorva (formerly UK Thech); it is set in `src/data/site.ts`. All content lives in `src/data/site.ts`.
 
 ## Palette (owner chose C, graphite and blue)
 ground `#16181b`, paper `#f2f0eb`, blue `#4663ff` (fills and big type; white label on blue buttons, 4.68:1), blue tint `#9db0ff` for small links on dark (8.5:1), white `#ffffff`. Navy is not used. No gold, no gradients except real light (a sunbeam, a lamp glow), no hairlines.
@@ -42,4 +42,4 @@ Full-width video at least 1920x1080 at 3 to 4 Mbps (720p is NOT allowed full-wid
 Quote reachable from every screen (the sheet), direct number visible in the nav and footer, loader skippable, posters load first and film after, quote form usable before media loads, phones get posters, the sentence form first and one pin fewer. Anything the client has not confirmed (reply time, credit terms, named person, brands supplied, recycling partner, address) is a visible placeholder labelled "to confirm" in the data file and listed in the README, never shown as fact.
 
 ## Done means (skill section 10)
-Built; Impeccable run (`.claude/skills/impeccable/scripts/impeccable detect` then critique and audit) with real findings fixed; `references/checklist.md` on 1440 and 390 screenshots; motion-probe vs 108 (at least 70 percent, no dead section); media-quality, detail-audit clean; compare-sheets at least two rounds; owner-critic on the build until ship (max three rounds); published as an artifact (title "TES homepage (concept)", private); feedback.md entry, fingerprints row, case study; committed and pushed to the branch, no pull request.
+Built; Impeccable run (`.claude/skills/impeccable/scripts/impeccable detect` then critique and audit) with real findings fixed; `references/checklist.md` on 1440 and 390 screenshots; motion-probe vs 108 (at least 70 percent, no dead section); media-quality, detail-audit clean; compare-sheets at least two rounds; owner-critic on the build until ship (max three rounds); published as an artifact (title "Acorva homepage (concept)", private); feedback.md entry, fingerprints row, case study; committed and pushed to the branch, no pull request.

@@ -1,9 +1,9 @@
-// All content for the TES homepage concept. Anything marked TO_CONFIRM is a placeholder the client has not confirmed.
+// All content for the Acorva homepage concept. Anything marked TO_CONFIRM is a placeholder the client has not confirmed.
 // It is shown on the page as a labelled placeholder, never as fact (see README).
 const m = (n: string) => `media/${n}.webp`;
 
 export const site = {
-  brand: { name: 'TES' },
+  brand: { name: 'Acorva' },
   contact: {
     person: 'Talk to a person',                // TO_CONFIRM: a real named person and photo
     phone: '0000 000 0000',                  // TO_CONFIRM: direct number
@@ -122,12 +122,12 @@ export const site = {
     docs: {
       request: { title: 'Your request', rows: [['Item', 'Chromebooks'], ['Quantity', '30'], ['Needed by', 'Before September'], ['Deliver to', '3 sites']], note: 'Sent in under a minute. A person replies with a price.' },
       compare: {
-        title: 'Price against yours', held: 'The quote you hold', heldShort: 'Your quote', heldTotal: '£8,670', ours: 'TES', oursTotal: '£8,130', saving: 'You save £540',
+        title: 'Price against yours', held: 'The quote you hold', heldShort: 'Your quote', heldTotal: '£8,670', ours: 'Acorva', oursTotal: '£8,130', saving: 'You save £540',
         lines: [['30 Chromebooks', '£289 each', '£271 each'], ['Delivery to 3 sites', 'Extra', 'Included']], note: 'Prices exclude VAT.',
       },
       po: {
         title: 'Purchase order PO-20418',
-        rows: [['Buyer', 'Oakfield Learning Trust'], ['Supplier', 'TES'], ['Order', '30 Chromebooks, £8,130'], ['Terms', '30 days from invoice']],
+        rows: [['Buyer', 'Oakfield Learning Trust'], ['Supplier', 'Acorva'], ['Order', '30 Chromebooks, £8,130'], ['Terms', '30 days from invoice']],
         sign: 'Authorised by the Trust office', stamp: 'Accepted',
       },
       delivery: {
