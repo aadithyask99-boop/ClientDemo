@@ -8,8 +8,8 @@ const chars = [...site.brand.name];
   (function () {
     var h = document.documentElement;
     try {
-      if (sessionStorage.getItem('ukt-loader')) h.classList.add('no-loader');
-      else sessionStorage.setItem('ukt-loader', '1');
+      if (sessionStorage.getItem('acv-loader')) h.classList.add('no-loader');
+      else sessionStorage.setItem('acv-loader', '1');
     } catch (e) {}
     setTimeout(function () { h.classList.add('no-loader'); }, 4500);
   })();

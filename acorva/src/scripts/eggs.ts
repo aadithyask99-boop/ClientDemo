@@ -176,7 +176,7 @@ export default function init() {
   window.addEventListener('keydown', (e) => { if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && atBottom()) push(); });
 
   // One quiet hint per visit: a small pulse by the phone number after 8 s of stillness with the footer in view
-  let seen = false; try { seen = sessionStorage.getItem('ukt-hint') === '1'; } catch { /* private mode */ }
+  let seen = false; try { seen = sessionStorage.getItem('acv-hint') === '1'; } catch { /* private mode */ }
   const ping = document.querySelector<HTMLElement>('[data-ping]');
   const footer = document.querySelector('[data-footer]');
   if (ping && footer && !seen && !reduced) {
@@ -187,7 +187,7 @@ export default function init() {
       idle = window.setTimeout(() => {
         if (!inView || shown || vanDone) return;
         shown = true; ping.classList.add('is-on');
-        try { sessionStorage.setItem('ukt-hint', '1'); } catch { /* ignore */ }
+        try { sessionStorage.setItem('acv-hint', '1'); } catch { /* ignore */ }
         setTimeout(() => ping.classList.remove('is-on'), 9000);
       }, 8000);
     };

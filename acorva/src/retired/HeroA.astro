@@ -143,10 +143,10 @@ const focus: Record<string, string> = { 'sc-schools': '50% 50%', 'sc-hospitals':
 <script>
   const pill = document.querySelector<HTMLElement>('[data-hero-pill]');
   if (pill) {
-    try { if (sessionStorage.getItem('ukt-pill') === '1') pill.classList.add('is-gone'); } catch {}
+    try { if (sessionStorage.getItem('acv-pill') === '1') pill.classList.add('is-gone'); } catch {}
     pill.querySelector('[data-pill-x]')?.addEventListener('click', () => {
       pill.classList.add('is-gone');
-      try { sessionStorage.setItem('ukt-pill', '1'); } catch {}
+      try { sessionStorage.setItem('acv-pill', '1'); } catch {}
     });
   }
 </script>

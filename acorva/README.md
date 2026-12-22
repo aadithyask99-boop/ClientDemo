@@ -7,9 +7,9 @@ A concept homepage for a UK B2B technology supplier (laptops and hardware for sc
 npm install
 npm run dev        # http://localhost:4321
 npm run build
-node scripts/stage.mjs   # builds to ../site/ukthech for the shared demo deploy
+node scripts/stage.mjs   # builds to ../site/acorva for the shared demo deploy
 ```
-Astro, GSAP (ScrollTrigger), Lenis (desktop pointers only), plain CSS. All copy and media names live in `src/data/site.ts`. Decisions and reasoning: `DECISIONS.md` and `.claude/skills/design-craft/references/clients/uk-thech.md`.
+Astro, GSAP (ScrollTrigger), Lenis (desktop pointers only), plain CSS. All copy and media names live in `src/data/site.ts`. Decisions and reasoning: `DECISIONS.md` and `.claude/skills/design-craft/references/clients/acorva.md`.
 
 ## Design
 - Palette (owner's pick): graphite `#16181b`, paper `#f2f0eb`, blue `#4663ff` (white label on blue; `#9db0ff` tint for small links on dark). No gold, no hairlines, no small labels.
@@ -36,7 +36,7 @@ Build clean, no console errors, no horizontal overflow at 1440 or 390; the motio
 The page has two heroes. A is the film of four sectors, now four real bright device photographs (MacBook desk, Surface, Windows laptop, a vivid laptop by a window), credited on the photo credits page. B is device-led: the sector word is the headline, one device (a vivid ASUS-style laptop cut out of an Unsplash photo, a tablet, a desktop PC, and a real headphones photo from Burst by Shopify, both cut out with a background-removal model) sits in front and turns with the pointer, a line of what we supply that sector sits under the headline, three floating cards (from the nav's own sector items) plus one trust claim sit round the device at different depths, a solid disc stages the device, and the panel colour changes with the sector (`site.hero.deviceHero`). The small Hero A / Hero B pill (`HeroSwitch.astro`) flips between them; open `?hero=b` to land on B. When one is chosen, delete the other and `HeroSwitch.astro`. B reuses the quote section's device cutouts, so choosing B means giving the quote cloud different objects.
 
 ## Round 4: name and hero
-- The company name is **Acorva** (briefly TES in error) (all visible text, the wordmark, the footer, the quote sheet mock-ups). Folder and repo names stay `ukthech`.
+- The company name is **Acorva** (all visible text, the wordmark, the footer, the quote sheet mock-ups). The folder is `acorva/`.
 - Hero B (device-led) is the hero. Hero A and the A/B switch are retired: the files live in `src/retired/` (not built) in case the owner wants to look again.
 
 ## Round 5: mobile pass and tray label
