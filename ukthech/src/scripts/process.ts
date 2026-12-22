@@ -75,5 +75,14 @@ export default function init() {
     };
   });
 
+  // Phones: each step and its paperwork rise in as they arrive
+  mm.add('(max-width: 899px)', () => {
+    const items = [...root.querySelectorAll<HTMLElement>('[data-pr-step], [data-pr-doc]')];
+    items.forEach((el) => {
+      gsap.fromTo(el, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    });
+    return () => gsap.set(items, { clearProps: 'all' });
+  });
+
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }

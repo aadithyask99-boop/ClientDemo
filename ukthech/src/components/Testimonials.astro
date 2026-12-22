@@ -15,9 +15,10 @@ const items = t.items.map((it) => {
       <span class="tm-ln"><span class="tm-li" data-tline>{t.title}</span></span>
       <span class="tm-ln dim"><span class="tm-li" data-tline>{t.sub}</span></span>
     </h2>
-    <ul class="tm-grid">
-      {items.map((it) => (
-        <li class="tm-item" data-item>
+    <div class="tm-edge"><div class="tm-rail" data-tm-rail>
+    <ul class="tm-grid" data-tm-grid>
+      {[0, 1].map((rep) => items.map((it) => (
+        <li class={`tm-item${rep ? ' tm-item--dup' : ''}`} data-item data-dup={rep ? '' : undefined} aria-hidden={rep ? 'true' : undefined}>
           <figure class="tm-card" data-card>
             <span class="tm-mark" data-mark aria-hidden="true">&ldquo;</span>
             <figcaption class="tm-who">
@@ -32,8 +33,9 @@ const items = t.items.map((it) => {
             </blockquote>
           </figure>
         </li>
-      ))}
+      )))}
     </ul>
+    </div></div>
   </div>
 </section>
 
@@ -45,6 +47,7 @@ const items = t.items.map((it) => {
   .tm-li { display: block; }
 
   .tm-grid { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .tm-item--dup { display: none; }
   .tm-item:nth-child(3n + 2) { margin-top: 64px; }
   .tm-item:nth-child(n + 4) { margin-top: 20px; }
   .tm-item:nth-child(3n + 2):nth-child(n + 4) { margin-top: 84px; }
@@ -55,10 +58,10 @@ const items = t.items.map((it) => {
     transition: transform 0.4s var(--ease);
   }
   .tm-mark {
-    position: absolute; top: clamp(8px, 1vw, 14px); right: clamp(22px, 2.6vw, 38px);
-    font-size: clamp(88px, 8.4vw, 120px); line-height: 1; font-weight: 600; color: var(--b); pointer-events: none; user-select: none;
+    position: absolute; top: clamp(10px, 1.1vw, 16px); right: clamp(20px, 2.2vw, 30px);
+    font-size: clamp(64px, 5.6vw, 84px); line-height: 0.9; font-weight: 600; color: var(--b); pointer-events: none; user-select: none;
   }
-  .tm-who { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
+  .tm-who { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; padding-right: clamp(44px, 5vw, 70px); }
   .tm-av {
     flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--g); color: var(--p);
     display: inline-flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 400; letter-spacing: -0.02em; line-height: 1;
@@ -72,11 +75,30 @@ const items = t.items.map((it) => {
   @media (hover: hover) and (pointer: fine) { .tm-card:hover { transform: translateY(-4px); } }
 
   @media (max-width: 1099px) { .tm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tm-item:nth-child(n) { margin-top: 0; } .tm-item:nth-child(even) { margin-top: 48px; } }
+  /* Phones (not tablets): one endless strip of cards, blurred softly at both edges. A touch holds it; a swipe moves it. */
   @media (max-width: 899px) {
-    .tm-grid { grid-template-columns: 1fr; }
-    .tm-item:nth-child(n) { margin-top: 0; }
     .tm-title { font-size: clamp(34px, 9.5vw, 44px); }
-    .tm-mark { font-size: 84px; }
+  }
+  @media (max-width: 599px) {
+    .tm-in { padding-inline: 0; }
+    .tm-title { font-size: clamp(34px, 9.5vw, 44px); padding-inline: var(--gutter); }
+    .tm-rail { position: relative; margin-top: 36px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .tm-rail::-webkit-scrollbar { display: none; }
+    .tm-grid { display: flex; width: max-content; margin: 0; gap: 14px; padding: 6px 0 14px 14px; align-items: stretch; }
+    .tm-item:nth-child(n) { margin-top: 0; }
+    .tm-item--dup { display: block; }
+    .tm-item { width: min(82vw, 340px); flex: none; }
+    .tm-card { height: 100%; }
+    .tm-mark { font-size: 64px; }
+    .tm-q p { font-size: 20px; }
+    .tm-edge { position: relative; }
+    .tm-edge::before, .tm-edge::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 15vw; z-index: 2; pointer-events: none;
+      -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+      background: linear-gradient(var(--edge-dir), var(--p), rgba(242, 240, 235, 0));
+    }
+    .tm-edge::before { left: 0; --edge-dir: 90deg; -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent); mask-image: linear-gradient(90deg, #000 30%, transparent); }
+    .tm-edge::after { right: 0; --edge-dir: 270deg; -webkit-mask-image: linear-gradient(270deg, #000 30%, transparent); mask-image: linear-gradient(270deg, #000 30%, transparent); }
   }
   @media (prefers-reduced-motion: reduce) { .tm-card { transition: none; } }
 </style>

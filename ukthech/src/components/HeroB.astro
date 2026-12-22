@@ -36,9 +36,11 @@ const first = items[0];
     </div>
     <div class="hb-foot">
       <div class="hb-chips" role="group" aria-label="Choose a sector">
-        {items.map((it, i) => (
-          <button type="button" class={`hb-chip${i === 0 ? ' is-active' : ''}`} data-hb-chip aria-pressed={i === 0 ? 'true' : 'false'}>{it.word}</button>
-        ))}
+        <div class="hb-track" data-hb-track>
+          {[0, 1, 2].map((rep) => items.map((it, i) => (
+            <button type="button" class={`hb-chip${i === 0 ? ' is-active' : ''}${rep ? ' hb-chip--dup' : ''}`} data-hb-chip data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} tabindex={rep ? -1 : undefined} aria-hidden={rep ? 'true' : undefined}>{it.word}</button>
+          )))}
+        </div>
       </div>
       <div class="hb-cta-row">
         <button type="button" class="btn hb-cta" data-open-quote>{site.hero.cta}</button>
@@ -101,7 +103,9 @@ const first = items[0];
   .hb-card--4 { --k: 1.2; left: 24vw; bottom: 6svh; }
 
   .hb-foot { position: absolute; left: var(--gutter); bottom: clamp(24px, 4.4svh, 48px); z-index: 3; display: grid; gap: 22px; }
-  .hb-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hb-chips { min-width: 0; }
+  .hb-track { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hb-chip--dup { display: none; }
   .hb-chip {
     padding: 0.62em 1.25em; border-radius: var(--pill); font-size: var(--f20); letter-spacing: -0.015em; line-height: 1.1;
     border: 2px solid currentColor; color: inherit; opacity: 0.7;
@@ -119,12 +123,22 @@ const first = items[0];
     .hb-words { font-size: clamp(60px, 21vw, 110px); }
     .hb-lines { font-size: 18px; max-width: 18em; margin-top: 14px; }
     .hb-card { display: none; }
+    /* Sector buttons run on as one endless strip, softly faded at both ends; a touch holds it still */
+    .hb-foot { right: 0; left: 0; padding-left: 0; }
+    .hb-cta-row { padding-inline: var(--gutter); }
+    .hb-chips { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+    .hb-track { flex-wrap: nowrap; width: max-content; gap: 0; animation: hb-run 24s linear infinite; }
+    .hb-track.is-held { animation-play-state: paused; }
+    .hb-chip { flex: none; margin-right: 8px; white-space: nowrap; }
+    .hb-chip--dup { display: block; }
+    @keyframes hb-run { to { transform: translateX(-33.3333%); } }
     .hb-disc { right: -30vw; bottom: -12svh; width: 130vw; }
     .hb-dev, .hb-dev[data-kind] { right: 50%; margin-right: -46vw; width: 92vw; bottom: 30svh; }
     .hb-dev[data-kind="cut-tablet"] { width: 66vw; margin-right: -33vw; }
     .hb-dev[data-kind="cutb-headset"] { width: 54vw; margin-right: -27vw; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .hb-track { animation: none; }
     .hb-tilt { animation: none; }
     .hb-word, .hb-line, .hb-dev, .hb-panel, .hb-card, .hb-disc { transition: none; }
   }

@@ -21,16 +21,23 @@ export default function init() {
     devs.forEach((d, k) => d.classList.toggle('is-active', k === cur));
     cards.forEach((c, k) => c.classList.toggle('is-active', k === cur));
     lines.forEach((l, k) => { l.classList.toggle('is-active', k === cur); l.setAttribute('aria-hidden', String(k !== cur)); });
-    chips.forEach((c, k) => { c.classList.toggle('is-active', k === cur); c.setAttribute('aria-pressed', String(k === cur)); });
+    chips.forEach((c) => { const on = +(c.dataset.i || 0) === cur; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', String(on)); });
     root.style.setProperty('--hb-bg', items[cur].bg);
     root.style.setProperty('--hb-fg', items[cur].fg);
   };
   const arm = () => { window.clearInterval(timer); if (!reduced) timer = window.setInterval(() => { if (!document.hidden && root.offsetParent) show(cur + 1); }, 4200); };
-  chips.forEach((c, i) => c.addEventListener('click', () => { show(i); arm(); }));
+  chips.forEach((c) => c.addEventListener('click', () => { show(+(c.dataset.i || 0)); arm(); }));
   arm();
   const chipRow = root.querySelector('.hb-chips')!;
   chipRow.addEventListener('pointerenter', () => window.clearInterval(timer));
   chipRow.addEventListener('pointerleave', arm);
+  // Touch: hold the strip (and the timer) while a finger is on it
+  const track = root.querySelector<HTMLElement>('[data-hb-track]')!;
+  let hold = 0;
+  chipRow.addEventListener('touchstart', () => { window.clearTimeout(hold); track.classList.add('is-held'); window.clearInterval(timer); }, { passive: true });
+  const release = () => { window.clearTimeout(hold); hold = window.setTimeout(() => { track.classList.remove('is-held'); arm(); }, 1600); };
+  chipRow.addEventListener('touchend', release, { passive: true });
+  chipRow.addEventListener('touchcancel', release, { passive: true });
 
   if (!reduced && finePointer) {
     let tx = 0, ty = 0, x = 0, y = 0, raf = 0;

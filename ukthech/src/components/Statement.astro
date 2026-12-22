@@ -47,9 +47,11 @@ const tokens = site.statement.text.split(/\s+/).filter(Boolean).map((t) => {
     text-decoration-line: underline; text-decoration-color: var(--b);
     text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; text-decoration-skip-ink: none;
   }
+  /* Phones: a quiet pinned screen. It opens blank; as you scroll the centred sentence arrives word by word, then the range strip. */
   @media (max-width: 899px) {
-    .st { min-height: 120vh; }
-    .st-stick { padding-block: 14vh 8vh; }
-    .st-text { line-height: 1.04; }
+    .st { min-height: 330svh; }
+    .st-stick { height: 100svh; min-height: 560px; padding-block: 12svh 8svh; justify-content: center; gap: 7svh; }
+    .st-text { font-size: clamp(31px, 8.6vw, 40px); line-height: 1.1; text-align: center; margin-inline: auto; letter-spacing: -0.035em; }
+    .st-range-track span { font-size: var(--f35); }
   }
 </style>

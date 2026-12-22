@@ -38,3 +38,7 @@ The page has two heroes. A is the film of four sectors, now four real bright dev
 ## Round 4: name and hero
 - The company name is **Acorva** (briefly TES in error) (all visible text, the wordmark, the footer, the quote sheet mock-ups). Folder and repo names stay `ukthech`.
 - Hero B (device-led) is the hero. Hero A and the A/B switch are retired: the files live in `src/retired/` (not built) in case the owner wants to look again.
+
+## Round 5: mobile pass and tray label
+- Phones (under 900px): sector buttons run as an endless faded strip; the "extension of your procurement team" statement is a pinned blank screen whose centred words arrive on scroll; the quote stills sit in bands above and below the sentence; "How an order works" is five step-and-paperwork pairs; the "Not on the list?" tile spans the full row; testimonials are an endless blurred-edge carousel on phones only (under 600px), while tablet and desktop keep the grid.
+- A floating "Drop your quote here" pill follows the visitor and tucks away at the quote and tray sections; the tray label shows as soon as the desk scene is on screen (the dashed outline was removed at the owner's request).

@@ -64,16 +64,17 @@ const objects = names.map((n, i) => ({ name: n, ...spots[i % spots.length], i })
 
   @media (max-width: 899px) {
     .qt { min-height: 118vh; }
-    .qt-stage { --qs-size: var(--f56); min-height: 700px; }
+    /* Phones: the four stills live in a band above and a band below the sentence, never behind it */
+    .qt-stage { --qs-size: clamp(30px, 8.4vw, 40px); min-height: 700px; padding-block: clamp(150px, 23svh, 190px) clamp(150px, 22svh, 180px); }
     .qt .qs-sentence { gap: 0.1em 0.22em; }
     .qt .qs-reply { width: 100%; }
     .qt .qs-reply input { width: 100%; min-width: 0; font-size: 17px; padding-inline: 1.2em; }
     .qt .qs-send .btn { width: 100%; padding-block: 1.05em; }
     .qo--nomob { display: none; }
-    .qo { width: 56vw !important; }
-    .qo:nth-child(1) { left: -14vw !important; top: 6svh !important; }
-    .qo:nth-child(2) { right: -14vw !important; top: 12svh !important; }
-    .qo:nth-child(3) { left: -12vw !important; bottom: 4svh !important; }
-    .qo:nth-child(4) { right: -14vw !important; bottom: 1svh !important; }
+    .qo { width: 38vw !important; }
+    .qo:nth-child(1) { left: 3vw !important; right: auto !important; top: 12svh !important; bottom: auto !important; }
+    .qo:nth-child(2) { right: 3vw !important; left: auto !important; top: 10svh !important; bottom: auto !important; }
+    .qo:nth-child(3) { left: 3vw !important; right: auto !important; bottom: 4svh !important; top: auto !important; }
+    .qo:nth-child(4) { right: 3vw !important; left: auto !important; bottom: 3svh !important; top: auto !important; }
   }
 </style>
