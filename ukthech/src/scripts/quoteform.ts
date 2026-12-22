@@ -32,6 +32,7 @@ export default function initQuoteForms() {
     form.querySelectorAll<HTMLElement>('.qs-chip').forEach((chip) => {
       chip.addEventListener('click', (e) => {
         e.stopPropagation();
+        if (step > 0) show(0, false);
         if (open === chip) return close();
         close();
         const field = chip.dataset.field!;
@@ -76,28 +77,36 @@ export default function initQuoteForms() {
     });
 
     form.addEventListener('input', (e) => { const t = e.target as HTMLElement; if (t.getAttribute('aria-invalid') === 'true') t.setAttribute('aria-invalid', 'false'); });
+
+    // One question at a time: the sentence (and what you need, if custom), then name, then email, then phone, then send.
+    const name = form.querySelector<HTMLInputElement>('[data-name]')!;
+    const email = form.querySelector<HTMLInputElement>('[data-email]')!;
+    const phone = form.querySelector<HTMLInputElement>('[data-phone]')!;
+    const err = form.querySelector<HTMLElement>('[data-error]')!;
+    const fields = form.querySelector<HTMLElement>('[data-fields]')!;
+    const sendBtn = form.querySelector<HTMLButtonElement>('[data-send]')!;
+    const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+    const inputs = [custom, name, email, phone];
+    let step = 0;
+    const show = (n: number, focus = true) => {
+      step = n; err.hidden = true;
+      fields.hidden = n === 0;
+      form.querySelectorAll<HTMLElement>('[data-step-field]').forEach((l) => { l.hidden = +l.dataset.stepField! !== n; });
+      sendBtn.textContent = n === 3 ? 'Send my quote request' : 'Next';
+      back.hidden = n === 0;
+      if (n > 0 && focus) inputs[n].focus({ preventScroll: true });
+    };
+    back.addEventListener('click', () => show(step - 1, step - 1 > 0));
+    const fail = (el: HTMLInputElement, msg: string) => { el.setAttribute('aria-invalid', 'true'); err.textContent = msg; err.hidden = false; el.focus({ preventScroll: true }); };
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = form.querySelector<HTMLInputElement>('[data-name]')!;
-      const email = form.querySelector<HTMLInputElement>('[data-email]')!;
-      const phone = form.querySelector<HTMLInputElement>('[data-phone]')!;
-      const err = form.querySelector<HTMLElement>('[data-error]')!;
-      const needCustom = state.product === 'Something else' && !custom.value.trim();
-      const badName = !name.value.trim();
-      const badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
-      custom.setAttribute('aria-invalid', String(needCustom));
-      name.setAttribute('aria-invalid', String(badName));
-      email.setAttribute('aria-invalid', String(badEmail));
-      const msgs: string[] = [];
-      if (needCustom) msgs.push('tell us what you need');
-      if (badName) msgs.push('your name');
-      if (badEmail) msgs.push('a valid email');
-      if (msgs.length) {
-        err.textContent = `Please add ${msgs.join(', ').replace(/, ([^,]*)$/, ' and $1')} so we can reply.`.replace('Please add tell us what you need', 'Please tell us what you need');
-        err.hidden = false;
-        (needCustom ? custom : badName ? name : email).focus();
-        return;
+      if (step === 0) {
+        if (state.product === 'Something else' && !custom.value.trim()) return fail(custom, 'Tell us what you need and we will take it from there.');
+        close(); return show(1);
       }
+      if (step === 1) { if (!name.value.trim()) return fail(name, 'Add your name so we know who to ask for.'); return show(2); }
+      if (step === 2) { if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) return fail(email, 'Add a valid email so we can reply.'); return show(3); }
       err.hidden = true; close();
       const done = form.querySelector<HTMLElement>('[data-done]')!;
       form.querySelector('[data-done-title]')!.textContent = site.quote.confirm;

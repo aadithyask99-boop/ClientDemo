@@ -46,8 +46,7 @@ const objects = names.map((n, i) => ({ name: n, ...spots[i % spots.length], i })
   }
   .qt-core { position: relative; z-index: 3; width: 100%; max-width: 1240px; text-align: center; }
   .qt .qs-sentence { justify-content: center; }
-  .qt .qs-send { align-items: center; }
-  .qt .qs-fields { margin-inline: auto; }
+  .qt .qs-send { justify-content: center; }
   .qt .qs-custom { margin-inline: auto; }
   .qt .qs-reply input, .qt .qs-custom input { text-align: left; }
   .qt .qs-done { margin-inline: auto; }
@@ -70,7 +69,8 @@ const objects = names.map((n, i) => ({ name: n, ...spots[i % spots.length], i })
     /* Phones: the four stills live in a band above and a band below the sentence, never behind it */
     .qt-stage { --qs-size: clamp(30px, 8.4vw, 40px); min-height: 700px; padding-block: clamp(200px, 28svh, 240px) clamp(160px, 22svh, 190px); }
     .qt .qs-sentence { gap: 0.1em 0.22em; }
-    .qt .qs-send, .qt .qs-fields { width: 100%; }
+    .qt .qs-send { flex-direction: column; align-items: stretch; }
+    .qt .qs-fields { flex: none; max-width: none; width: 100%; }
     .qt .qs-reply input, .qt .qs-custom input { font-size: 17px; padding: 0.75em 1.2em; }
     .qt .qs-send .btn { width: 100%; padding-block: 1.05em; }
     .qo--nomob { display: none; }
