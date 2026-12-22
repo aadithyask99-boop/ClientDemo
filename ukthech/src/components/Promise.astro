@@ -55,11 +55,7 @@ const img = `${base}media/${p.image}.webp`;
     opacity: 0; transition: opacity var(--t) var(--ease), transform var(--t) var(--ease);
   }
   .p-tray:hover .p-tip, .p-tray:focus-within .p-tip, .promise.is-drag .p-tip, .promise.is-hint .p-tip { opacity: 1; transform: translate(-50%, 0); }
-  /* A dashed outline breathes round the tray while the scene is in view, so it reads as a drop zone before anyone hovers */
-  .p-tray::after { content: ''; position: absolute; inset: -6px; border-radius: inherit; border: 2px dashed rgba(255, 255, 255, 0.85); opacity: 0; pointer-events: none; transition: opacity 0.5s var(--ease); }
-  .promise.is-hint:not(.has-file) .p-tray::after { opacity: 1; animation: p-breathe 2.4s ease-in-out infinite; }
-  @keyframes p-breathe { 0%, 100% { transform: scale(1); opacity: 0.35; } 50% { transform: scale(1.025); opacity: 0.95; } }
-  .promise.has-file .p-tip { opacity: 0 !important; }
+    .promise.has-file .p-tip { opacity: 0 !important; }
   .p-after { left: 33.4%; top: 55%; transform: translate(-50%, 10px) scale(0.96); font-size: var(--f20); }
   .p-after:not([hidden]) { opacity: 1; transform: translate(-50%, 0) scale(1); }
   .p-after[hidden] { display: block; }
@@ -79,6 +75,5 @@ const img = `${base}media/${p.image}.webp`;
   }
   @media (prefers-reduced-motion: reduce) {
     .p-tip, .p-after { transition: none; }
-    .promise.is-hint:not(.has-file) .p-tray::after { animation: none; opacity: 0.8; }
   }
 </style>
