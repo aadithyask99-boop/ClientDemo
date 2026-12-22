@@ -9,6 +9,20 @@ export default function init() {
   const type = root.querySelector<HTMLElement>('[data-ph-type]');
   const radius = () => Math.round(Math.max(260, Math.min(520, mark.clientWidth * 0.26)));
 
+  // Fit the wordmark to the full width of its row, whatever the name or the screen
+  const fm = root.querySelector<HTMLElement>('[data-fm]');
+  const base = root.querySelector<HTMLElement>('.fm-base');
+  const fit = () => {
+    if (!fm || !base) return;
+    const avail = mark.clientWidth - parseFloat(getComputedStyle(mark).paddingLeft) - parseFloat(getComputedStyle(mark).paddingRight);
+    fm.style.fontSize = '100px';
+    const w = base.getBoundingClientRect().width;
+    if (w > 0) fm.style.fontSize = `${(100 * avail / w).toFixed(2)}px`;
+  };
+  fit();
+  window.addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
+
   // Placeholder links stay on the page
   root.querySelectorAll<HTMLAnchorElement>('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
 

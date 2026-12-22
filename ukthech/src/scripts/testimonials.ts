@@ -1,12 +1,14 @@
 // Kind words: heading lines rise, the two cards rise and fade with a stagger, avatars pop on a spring, the opening quote marks
 // drift, and the quote words brighten one by one with scroll (30 percent to full). Without JS or with reduced motion all is finished.
 import { gsap, ScrollTrigger, reduced } from './core';
+import { autoRun } from './autorun';
 
 export default function init() {
   const root = document.querySelector<HTMLElement>('[data-testimonials]');
-  if (!root || reduced) return;
+  if (!root) return;
   const mobile = window.matchMedia('(max-width: 599px)').matches;
   if (mobile) return marquee(root);
+  if (reduced) return;
   const items = [...root.querySelectorAll<HTMLElement>('[data-item]:not([data-dup])')];
 
   gsap.fromTo(root.querySelectorAll('[data-tline]'), { yPercent: 110 }, {
@@ -49,23 +51,7 @@ function marquee(root: HTMLElement) {
   const rail = root.querySelector<HTMLElement>('[data-tm-rail]');
   const grid = root.querySelector<HTMLElement>('[data-tm-grid]');
   if (!rail || !grid) return;
-  const half = () => grid.scrollWidth / 2;
-  let held = false, resume = 0, visible = false, last = 0, pos = 0;
-  const hold = () => { held = true; window.clearTimeout(resume); };
-  const release = () => { window.clearTimeout(resume); resume = window.setTimeout(() => { held = false; pos = rail.scrollLeft; }, 1800); };
-  rail.addEventListener('touchstart', hold, { passive: true });
-  rail.addEventListener('touchend', release, { passive: true });
-  rail.addEventListener('touchcancel', release, { passive: true });
-  rail.addEventListener('pointerdown', hold);
-  rail.addEventListener('pointerup', release);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.1 }).observe(rail);
-  const tick = (t: number) => {
-    const dt = Math.min(48, t - (last || t)); last = t;
-    const h = half();
-    if (!held && visible && !reduced && h > 0) { pos += dt * 0.03; if (pos >= h) pos -= h; rail.scrollLeft = pos; }
-    else if (held) { pos = rail.scrollLeft; }
-    if (held && h > 0) { if (rail.scrollLeft >= h) { rail.scrollLeft -= h; pos = rail.scrollLeft; } else if (rail.scrollLeft <= 0) { rail.scrollLeft += h; pos = rail.scrollLeft; } }
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  const first = grid.querySelector<HTMLElement>('[data-item]:not([data-dup])');
+  const dup = grid.querySelector<HTMLElement>('[data-dup]');
+  autoRun(rail, () => (first && dup ? dup.offsetLeft - first.offsetLeft : 0));
 }

@@ -114,6 +114,8 @@ const r = site.range;
   }
 
   @media (max-width: 899px) {
+    .sc-view { scroll-snap-type: none; }
+    .sc-bar { display: none; }
     .sc-tile, .sc-card:nth-child(even) .sc-tile { max-height: none; }
     .sc-card { width: 78vw; }
     .sc-title { font-size: clamp(34px, 9.5vw, 44px); }

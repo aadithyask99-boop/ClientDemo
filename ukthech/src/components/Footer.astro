@@ -32,7 +32,7 @@ const tel = c.phone.replace(/[^\d+]/g, '');
     </nav>
   </div>
   <div class="foot-mark" data-foot-mark>
-    <p class="fm"><span class="sr">{site.brand.name}</span><span class="fm-base" aria-hidden="true">{site.brand.name}</span><span class="fm-lit" aria-hidden="true">{site.brand.name}</span></p>
+    <p class="fm" data-fm><span class="sr">{site.brand.name}</span><span class="fm-base" aria-hidden="true">{site.brand.name}</span><span class="fm-lit" aria-hidden="true">{site.brand.name}</span></p>
   </div>
   <ul class="foot-promises pad" aria-label="Our promises">
     {f.promises.map((t) => <li>{t}</li>)}
@@ -72,8 +72,8 @@ const tel = c.phone.replace(/[^\d+]/g, '');
   .foot-list a { display: inline-block; font-size: var(--f35); line-height: 1.2; letter-spacing: -0.02em; color: var(--p); transition: color var(--t) var(--ease), transform var(--t) var(--ease); }
   .foot-list a:hover { color: var(--bt); transform: translateX(6px); }
 
-  .foot-mark { position: relative; z-index: 1; container-type: inline-size; padding-inline: var(--gutter); margin-top: auto; }
-  .fm { position: relative; margin: 0; font-size: 23.2cqw; line-height: 0.82; letter-spacing: -0.055em; font-weight: 400; white-space: nowrap; user-select: none; padding-bottom: 0.04em; }
+  .foot-mark { position: relative; z-index: 1; container-type: inline-size; padding-inline: 14px; margin-top: auto; }
+  .fm { position: relative; margin: 0; font-size: 33cqw; line-height: 0.82; letter-spacing: -0.055em; font-weight: 400; white-space: nowrap; user-select: none; padding-bottom: 0.04em; }
   .fm-base { color: rgba(242, 240, 235, 0.38); }
   .fm-lit { position: absolute; left: 0; top: 0; color: var(--p);
     -webkit-mask-image: radial-gradient(circle var(--lr, 4000px) at var(--lx, 50%) var(--ly, 50%), #000 0%, rgba(0, 0, 0, 0) 100%);
@@ -88,8 +88,7 @@ const tel = c.phone.replace(/[^\d+]/g, '');
     .foot { min-height: 0; padding-top: 88px; }
     .foot-top { grid-template-columns: 1fr; gap: 40px; }
     .foot-phone { font-size: min(13.6cqw, 80px); }
-    .foot-mark { padding-inline: 14px; margin-top: 24px; }
-    .fm { font-size: 23.2cqw; }
+    .foot-mark { margin-top: 24px; }
     .foot-meta { flex-direction: column; }
     .foot-van { height: 130px; }
   }

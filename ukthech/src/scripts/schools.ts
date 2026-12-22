@@ -2,6 +2,7 @@
 // keyboard arrows, round arrow buttons, a scrubbed drift of the whole track, pointer parallax inside each tile and a
 // scroll-linked picture shift. Cards rise and unmask when the panel enters. Everything is visible without JS or with reduced motion.
 import { gsap, ScrollTrigger, reduced, finePointer, desktop } from './core';
+import { autoRun } from './autorun';
 
 export default function init() {
   const root = document.querySelector<HTMLElement>('[data-schools]');
@@ -68,8 +69,21 @@ export default function init() {
   // Images load lazily and change nothing in layout (fixed aspect), but fonts can: refresh once more
   window.addEventListener('load', setButtons);
 
+  // Phones: the row runs on by itself, endlessly, and stops the moment it is touched or dragged
+  const endless = window.matchMedia('(max-width: 899px)').matches;
+  if (endless) {
+    cards.forEach((c) => {
+      const clone = c.cloneNode(true) as HTMLElement;
+      clone.removeAttribute('data-card'); clone.setAttribute('aria-hidden', 'true'); clone.setAttribute('inert', '');
+      clone.querySelectorAll('[data-tile],[data-par],[data-img],[data-cap]').forEach((n) => { ['data-tile', 'data-par', 'data-img', 'data-cap'].forEach((a) => n.removeAttribute(a)); });
+      track.appendChild(clone);
+    });
+    const dupFirst = track.children[cards.length] as HTMLElement;
+    autoRun(view, () => dupFirst.offsetLeft - cards[0].offsetLeft);
+  }
+
   // Mouse drag with momentum, on fine pointers only (touch keeps native scrolling)
-  if (finePointer) {
+  if (finePointer && !endless) {
     let down = false, moved = 0, startX = 0, startScroll = 0, lastX = 0, lastT = 0, v = 0, pid = -1;
     view.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -150,7 +164,7 @@ export default function init() {
 
   // Whole track drifts about 6 percent as the section passes (centred it sits at rest)
   const drift = desktop() ? 90 : 26;
-  gsap.fromTo(track, { x: drift }, {
+  if (!endless) gsap.fromTo(track, { x: drift }, {
     x: -drift, ease: 'none',
     scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
   });
