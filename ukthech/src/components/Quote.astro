@@ -46,8 +46,10 @@ const objects = names.map((n, i) => ({ name: n, ...spots[i % spots.length], i })
   }
   .qt-core { position: relative; z-index: 3; width: 100%; max-width: 1240px; text-align: center; }
   .qt .qs-sentence { justify-content: center; }
-  .qt .qs-send { justify-content: center; }
-  .qt .qs-reply input { text-align: left; min-width: min(470px, 84vw); }
+  .qt .qs-send { align-items: center; }
+  .qt .qs-fields { margin-inline: auto; }
+  .qt .qs-custom { margin-inline: auto; }
+  .qt .qs-reply input, .qt .qs-custom input { text-align: left; }
   .qt .qs-done { margin-inline: auto; }
   .qt .qs-done-sentence { font-size: var(--f48); }
 
@@ -63,12 +65,13 @@ const objects = names.map((n, i) => ({ name: n, ...spots[i % spots.length], i })
   }
 
   @media (max-width: 899px) {
-    .qt { min-height: 118vh; }
+    .qt { min-height: 0; }
+    .qt-stage { position: relative; height: auto; min-height: 100svh; }
     /* Phones: the four stills live in a band above and a band below the sentence, never behind it */
-    .qt-stage { --qs-size: clamp(30px, 8.4vw, 40px); min-height: 700px; padding-block: clamp(150px, 23svh, 190px) clamp(150px, 22svh, 180px); }
+    .qt-stage { --qs-size: clamp(30px, 8.4vw, 40px); min-height: 700px; padding-block: clamp(200px, 28svh, 240px) clamp(160px, 22svh, 190px); }
     .qt .qs-sentence { gap: 0.1em 0.22em; }
-    .qt .qs-reply { width: 100%; }
-    .qt .qs-reply input { width: 100%; min-width: 0; font-size: 17px; padding-inline: 1.2em; }
+    .qt .qs-send, .qt .qs-fields { width: 100%; }
+    .qt .qs-reply input, .qt .qs-custom input { font-size: 17px; padding: 0.75em 1.2em; }
     .qt .qs-send .btn { width: 100%; padding-block: 1.05em; }
     .qo--nomob { display: none; }
     .qo { width: 38vw !important; }

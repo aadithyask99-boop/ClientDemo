@@ -6,7 +6,7 @@ import { autoRun } from './autorun';
 export default function init() {
   const root = document.querySelector<HTMLElement>('[data-testimonials]');
   if (!root) return;
-  const mobile = window.matchMedia('(max-width: 599px)').matches;
+  const mobile = window.matchMedia('(max-width: 899px)').matches;
   if (mobile) return marquee(root);
   if (reduced) return;
   const items = [...root.querySelectorAll<HTMLElement>('[data-item]:not([data-dup])')];

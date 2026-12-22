@@ -3,7 +3,7 @@
 // they let go it carries on from wherever they left it. Native scrolling does the swiping, so momentum feels right on phones.
 import { reduced } from './core';
 
-export function autoRun(view: HTMLElement, period: () => number, speed = 0.035, resumeAfter = 1400) {
+export function autoRun(view: HTMLElement, period: () => number, speed = 0.05, resumeAfter = 1400) {
   let pos = view.scrollLeft, written = pos, last = 0, pressed = false, lastTouch = 0, visible = false;
   const bump = () => { lastTouch = performance.now(); };
   const down = () => { pressed = true; bump(); };
@@ -37,7 +37,7 @@ export function autoRun(view: HTMLElement, period: () => number, speed = 0.035, 
     const dt = Math.min(48, t - (last || t)); last = t;
     const p = period();
     // Anything other than our own last write is the visitor moving it (swipe, momentum, drag, wheel)
-    if (Math.abs(view.scrollLeft - written) > 1.5) { bump(); pos = view.scrollLeft; }
+    if (Math.abs(view.scrollLeft - written) > 3) { bump(); pos = view.scrollLeft; }
     if (p > 0) {
       if (view.scrollLeft >= p + 1) { view.scrollLeft -= p; pos = view.scrollLeft; written = pos; }
       else if (view.scrollLeft <= 0 && (pressed || performance.now() - lastTouch < resumeAfter)) { view.scrollLeft += p; pos = view.scrollLeft; written = pos; }

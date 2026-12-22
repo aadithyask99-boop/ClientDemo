@@ -14,14 +14,28 @@ const data = JSON.stringify({ products: q.products, quantities: q.quantities, wh
     <button type="button" class="qs-chip" data-field="when" aria-haspopup="listbox" aria-expanded="false"><span data-val>{q.defaults.when}</span></button>
   </p>
   <div class="qs-menu" role="listbox" hidden data-menu></div>
+  <label class="qs-custom" hidden data-custom-wrap>
+    <span class="sr">Tell us what you need</span>
+    <input type="text" name="custom" placeholder="Tell us what you need, for example 20 rugged tablets" autocomplete="off" data-custom />
+  </label>
   <div class="qs-send">
-    <label class="qs-reply">
-      <span class="sr">Where should we reply, an email or a phone number</span>
-      <input type="text" name="reply" placeholder="Your email or phone" autocomplete="email" data-reply />
-    </label>
+    <div class="qs-fields">
+      <label class="qs-reply">
+        <span class="sr">Your name</span>
+        <input type="text" name="name" placeholder="Your name" autocomplete="name" data-name />
+      </label>
+      <label class="qs-reply">
+        <span class="sr">Your email address</span>
+        <input type="email" name="email" placeholder="Your email" autocomplete="email" data-email />
+      </label>
+      <label class="qs-reply">
+        <span class="sr">Your phone number, optional</span>
+        <input type="tel" name="phone" placeholder="Phone (optional)" autocomplete="tel" data-phone />
+      </label>
+    </div>
     <button type="submit" class="btn" data-send>Send my quote request</button>
   </div>
-  <p class="qs-error" role="alert" hidden data-error>Tell us where to reply and we will take it from there.</p>
+  <p class="qs-error" role="alert" hidden data-error></p>
   <div class="qs-done" hidden data-done tabindex="-1" aria-live="polite">
     <p class="qs-done-title" data-done-title></p>
     <p class="qs-done-sentence" data-done-sentence></p>
@@ -55,14 +69,19 @@ const data = JSON.stringify({ products: q.products, quantities: q.quantities, wh
   .qs-own { margin-top: 6px; padding: 6px 8px 2px; }
   .qs-own input { width: 100%; font: inherit; font-size: var(--f20); padding: 12px 18px; border-radius: var(--pill); border: 2px solid rgba(22,24,27,0.18); background: transparent; color: var(--ink); }
   .qs-own input:focus { outline: none; border-color: var(--b); }
-  .qs-send { margin-top: clamp(20px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .qs-reply input {
-    font: inherit; font-size: var(--f20); min-width: min(380px, 80vw); padding: 0.85em 1.4em; border-radius: var(--pill);
+  .qs-send { margin-top: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .qs-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px; width: min(100%, 760px); }
+  .qs-reply { display: block; min-width: 0; }
+  .qs-reply input, .qs-custom input {
+    width: 100%; min-width: 0; font: inherit; font-size: var(--f20); padding: 0.85em 1.4em; border-radius: var(--pill);
     background: var(--qs-field-bg, rgba(22,24,27,0.07)); color: var(--qs-field, inherit); border: 2px solid transparent;
     transition: border-color var(--t) var(--ease);
   }
-  .qs-reply input::placeholder { color: inherit; opacity: 0.55; }
-  .qs-reply input:focus { outline: none; border-color: var(--b); }
+  .qs-custom { display: block; margin-top: clamp(14px, 2vw, 22px); width: min(100%, 760px); }
+  .qs-custom[hidden] { display: none; }
+  .qs-reply input::placeholder, .qs-custom input::placeholder { color: inherit; opacity: 0.55; }
+  .qs-reply input:focus, .qs-custom input:focus { outline: none; border-color: var(--b); }
+  .qs-reply input[aria-invalid="true"], .qs-custom input[aria-invalid="true"] { border-color: var(--qs-err, #c2310f); }
   .qs-error { margin-top: 12px; font-size: var(--f16); color: var(--qs-err, #c2310f); }
   .qs-done { margin-top: clamp(20px, 3vw, 32px); }
   .qs-done-title { font-size: var(--f20); opacity: 0.7; }

@@ -13,11 +13,20 @@ export default function initQuoteForms() {
     let open: HTMLElement | null = null;
 
     const close = () => { menu.hidden = true; open?.setAttribute('aria-expanded', 'false'); open = null; };
-    const sentence = () => `I need ${state.product} (${state.quantity}) by ${state.when}.`;
+    const customWrap = form.querySelector<HTMLElement>('[data-custom-wrap]')!;
+    const custom = form.querySelector<HTMLInputElement>('[data-custom]')!;
+    const what = () => (state.product === 'Something else' && custom.value.trim() ? custom.value.trim() : state.product);
+    const sentence = () => `I need ${what()} (${state.quantity}) by ${state.when}.`;
+    const syncCustom = (focus = false) => {
+      const on = state.product === 'Something else';
+      customWrap.hidden = !on;
+      if (on && focus) custom.focus({ preventScroll: true });
+    };
     const set = (field: string, value: string, chip: HTMLElement) => {
       state[field] = value;
       chip.querySelector('[data-val]')!.textContent = value;
       chip.classList.remove('is-set'); void chip.offsetWidth; chip.classList.add('is-set');
+      if (field === 'product') syncCustom(true);
     };
 
     form.querySelectorAll<HTMLElement>('.qs-chip').forEach((chip) => {
@@ -33,7 +42,7 @@ export default function initQuoteForms() {
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'qs-opt'; b.role = 'option'; b.textContent = o;
           b.setAttribute('aria-selected', String(state[field] === o));
-          b.addEventListener('click', () => { set(field, o, chip); close(); chip.focus(); });
+          b.addEventListener('click', () => { set(field, o, chip); close(); if (!(field === 'product' && o === 'Something else')) chip.focus(); });
           menu.appendChild(b);
         });
         if (field === 'quantity') {
@@ -66,19 +75,38 @@ export default function initQuoteForms() {
       if ((e as KeyboardEvent).key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length]?.focus(); }
     });
 
+    form.addEventListener('input', (e) => { const t = e.target as HTMLElement; if (t.getAttribute('aria-invalid') === 'true') t.setAttribute('aria-invalid', 'false'); });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const reply = form.querySelector<HTMLInputElement>('[data-reply]')!;
+      const name = form.querySelector<HTMLInputElement>('[data-name]')!;
+      const email = form.querySelector<HTMLInputElement>('[data-email]')!;
+      const phone = form.querySelector<HTMLInputElement>('[data-phone]')!;
       const err = form.querySelector<HTMLElement>('[data-error]')!;
-      if (!reply.value.trim()) { err.hidden = false; reply.focus(); return; }
+      const needCustom = state.product === 'Something else' && !custom.value.trim();
+      const badName = !name.value.trim();
+      const badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      custom.setAttribute('aria-invalid', String(needCustom));
+      name.setAttribute('aria-invalid', String(badName));
+      email.setAttribute('aria-invalid', String(badEmail));
+      const msgs: string[] = [];
+      if (needCustom) msgs.push('tell us what you need');
+      if (badName) msgs.push('your name');
+      if (badEmail) msgs.push('a valid email');
+      if (msgs.length) {
+        err.textContent = `Please add ${msgs.join(', ').replace(/, ([^,]*)$/, ' and $1')} so we can reply.`.replace('Please add tell us what you need', 'Please tell us what you need');
+        err.hidden = false;
+        (needCustom ? custom : badName ? name : email).focus();
+        return;
+      }
       err.hidden = true; close();
       const done = form.querySelector<HTMLElement>('[data-done]')!;
       form.querySelector('[data-done-title]')!.textContent = site.quote.confirm;
       form.querySelector('[data-done-sentence]')!.textContent = sentence();
-      const body = `${sentence()}\n\nReply to: ${reply.value.trim()}`;
-      (form.querySelector('[data-mail]') as HTMLAnchorElement).href = `mailto:${site.contact.email}?subject=${encodeURIComponent('Quote request')}&body=${encodeURIComponent(body)}`;
+      const lines = [sentence(), '', `Name: ${name.value.trim()}`, `Email: ${email.value.trim()}`];
+      if (phone.value.trim()) lines.push(`Phone: ${phone.value.trim()}`);
+      (form.querySelector('[data-mail]') as HTMLAnchorElement).href = `mailto:${site.contact.email}?subject=${encodeURIComponent('Quote request')}&body=${encodeURIComponent(lines.join('\n'))}`;
       form.classList.add('is-sent'); done.hidden = false; done.focus();
-      window.dispatchEvent(new CustomEvent('quote:sent', { detail: { ...state, reply: reply.value.trim() } }));
+      window.dispatchEvent(new CustomEvent('quote:sent', { detail: { ...state, product: what(), name: name.value.trim(), email: email.value.trim(), phone: phone.value.trim() } }));
     });
   });
 }
