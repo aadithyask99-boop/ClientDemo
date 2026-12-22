@@ -16,6 +16,11 @@ export default function init() {
   const nameEl = root.querySelector<HTMLElement>('[data-p-name]')!;
   const scene = root.querySelector<HTMLElement>('[data-p-scene]')!;
 
+  // As soon as the desk scene is on screen, show the tray's label and a soft pulse so nobody has to hover to learn it takes the quote
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => root.classList.toggle('is-hint', e.isIntersecting), { threshold: 0.45 }).observe(scene);
+  } else root.classList.add('is-hint');
+
   let hasFile = false;
   const lit = { v: 0 };
   const paintLit = () => root.style.setProperty('--lit', lit.v.toFixed(3));

@@ -38,8 +38,12 @@
     const check = () => { pastHero = window.scrollY > window.innerHeight * 0.8; apply(); };
     window.addEventListener('scroll', check, { passive: true });
     window.addEventListener('resize', check);
-    if (quote && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { atQuote = e.isIntersecting; apply(); }, { threshold: 0.25 }).observe(quote);
+    // Hide while either drop point (the quote sentence or the desk tray) is on screen
+    const seen = new Set<Element>();
+    const targets = [quote, document.querySelector<HTMLElement>('[data-promise]')].filter(Boolean) as HTMLElement[];
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); atQuote = seen.size > 0; apply(); }, { threshold: 0.25 });
+      targets.forEach((t) => io.observe(t));
     }
     check();
   }
