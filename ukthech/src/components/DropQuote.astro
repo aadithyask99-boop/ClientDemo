@@ -1,0 +1,46 @@
+---
+// A pill that stays at the bottom of the screen once the visitor has scrolled past the hero, so nobody misses where to hand over the quote they hold.
+// It tucks away while the quote section itself is on screen, and opens the quote sheet.
+---
+<button type="button" class="dq" data-dq data-open-quote aria-label="Drop the quote you hold here. We will try to beat it.">
+  <span class="dq-ic" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+  </span>
+  <span class="dq-t"><strong>Drop your quote here</strong><span class="dq-s">We will try to beat it</span></span>
+</button>
+
+<style is:global>
+  .dq {
+    position: fixed; left: 50%; bottom: 20px; z-index: 70; display: flex; align-items: center; gap: 0.8em;
+    padding: 0.6em 1.5em 0.6em 0.6em; border-radius: var(--pill); background: var(--b); color: #fff; text-align: left;
+    box-shadow: 0 14px 40px rgba(22,24,27,0.35), 0 0 0 1px rgba(255,255,255,0.12) inset;
+    transform: translate(-50%, 140%); opacity: 0; visibility: hidden;
+    transition: transform 0.6s var(--ease), opacity 0.4s var(--ease), visibility 0s 0.6s, background-color var(--t) var(--ease);
+  }
+  .dq.is-on { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition-delay: 0s; }
+  .dq.is-on:hover { transform: translate(-50%, -3px); background: #5a75ff; }
+  .dq-ic { display: grid; place-items: center; width: 2.6em; height: 2.6em; border-radius: 50%; background: #fff; color: var(--b); flex: none; font-size: 16px; }
+  .dq-t { white-space: nowrap; display: flex; flex-direction: column; font-size: 16px; line-height: 1.25; }
+  .dq-t strong { font-weight: 600; }
+  .dq-s { opacity: 0.9; }
+  .dq.is-on .dq-ic { animation: dq-nudge 2.4s var(--ease) 1.2s 2; }
+  @keyframes dq-nudge { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } 55% { transform: translateY(0); } }
+  @media (max-width: 899px) { .dq { bottom: 14px; max-width: calc(100vw - 24px); } }
+  @media (prefers-reduced-motion: reduce) { .dq, .dq.is-on { transition-duration: 0.01s; } .dq.is-on .dq-ic { animation: none; } }
+</style>
+
+<script>
+  const pill = document.querySelector<HTMLElement>('[data-dq]');
+  const quote = document.querySelector<HTMLElement>('[data-quote]');
+  if (pill) {
+    let pastHero = false, atQuote = false;
+    const apply = () => pill.classList.toggle('is-on', pastHero && !atQuote);
+    const check = () => { pastHero = window.scrollY > window.innerHeight * 0.8; apply(); };
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    if (quote && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { atQuote = e.isIntersecting; apply(); }, { threshold: 0.25 }).observe(quote);
+    }
+    check();
+  }
+</script>
