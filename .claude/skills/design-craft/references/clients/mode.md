@@ -35,3 +35,23 @@ Not identified: the green particle globe ("CCUS around the world") and the blue 
 
 ## Open
 Brand colour (Mode Mobile purple assumed), bonus schedule (4 or 7 tiers), offering type, minimum, revenue by year 2019 to 2025, unit economics, branding folder and the extra stories on the owner's localhost:4331, image generation route, fate of countdown, forms, webinar, sticky bar and comments.
+
+## Owner's answers (2026-12-26)
+Price $0.55. The raise is Reg A; no need to headline it. Check current SEC rules. Branding folder can come later. Ask before starting the build.
+
+## From SEC filings (CIK 1748441), read 2026-12-26
+| Year | Net revenue | Source |
+| --- | --- | --- |
+| 2019 | $0.16M | promotional article only, unaudited (the live page says under $0.1M) |
+| 2020 | $4.5M | promotional article only, unaudited |
+| 2021 | $22,950,934 | 1-A, March 2024 |
+| 2022 | $24,947,043 | 1-A, March 2024 |
+| 2023 | $8,226,428 | 1-K, April 2025 |
+| 2024 | $12,136,295 | 1-K, May 2026 (first reported as $12,165,275) |
+| 2025 | $22,151,635 (+82.52%), net loss $5,885,247; pro forma $43,231,328 | 1-K, May 2026 |
+| H1 2026 | $26,495,467 (H1 2025: $9,168,267) | 1-SA, October 2026 |
+
+- Do not draw invented yearly revenue: 2023 fell sharply. A cumulative line rises every year and is true.
+- $115M total and $11.8M EBITDA are pro forma and must say so on their face.
+- 1-A POS of 2026-12-22: $0.55, minimum $1,324.95 (2,409 shares), up to $45,270,710, four bonus tiers ($1,950 / $4,950 / $9,950 / $24,950), 10% investment limit legend. Whether it is qualified is not known.
+- No 2026 change to Regulation A solicitation rules found by web search (not checked against eCFR). Keep the offering circular link and the required legends.
