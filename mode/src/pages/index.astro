@@ -25,6 +25,8 @@ const glyph = [
   'M58 16 38 54M30 52q22 4 30 14L46 86 18 70zM74 22v14M67 29h14',
   'M50 16q26 30 26 46a26 26 0 0 1-52 0q0-16 26-46M40 64q2 10 12 11',
 ];
+// heights that give the press marks about the same visual weight
+const logoH = [42, 25, 21, 18, 35, 22, 22, 19, 28, 22, 30];
 const twice = <T,>(x: T[]) => [...x, ...x];
 
 // Rough hand-drawn placeholder art for the ten ways to earn (to be replaced with real photography).
@@ -79,7 +81,7 @@ const sketch = [
         <button data-full aria-label="Watch full screen">Full screen</button>
       </div>
       <div class="press">
-        <div class="track">{twice(d.press).map((p, i) => <img src={a(`logos/${p}.webp`)} alt={i < d.press.length ? d.pressNames[i] : ''} height="44" />)}</div>
+        <div class="track">{twice(d.press).map((p, i) => <img src={a(`logos/${p}.webp`)} alt={i < d.press.length ? d.pressNames[i] : ''} style={`height:${logoH[i % d.press.length]}px`} />)}</div>
       </div>
     </section>
 
@@ -185,7 +187,7 @@ const sketch = [
           <p>As Uber did with cars and Airbnb did with homes, Mode turns a smartphone into an asset that earns. People earn and save from the things they already do on it.</p>
         </div>
       </div>
-      <div class="field" aria-hidden="true">{Array.from({ length: 40 }, (_, i) => <i style={`--h:${(0.1 + 0.9 * Math.pow(i / 39, 2)).toFixed(3)}`}></i>)}</div>
+      <div class="field" aria-hidden="true">{Array.from({ length: 90 }, (_, i) => <i style={`--h:${(0.25 + 0.75 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.13 + 1))).toFixed(3)}`}></i>)}</div>
       <div class="stats">
         <p><strong>$1T+</strong><span>total addressable market</span></p>
         <p><strong>4 trillion</strong><span>hours spent on smartphones every year, nearly 40 hours a week per person</span></p>
@@ -258,7 +260,9 @@ const sketch = [
         <h2>How Mode makes money</h2>
         <ol class="flow">
           <li><b>Advertisers and subscribers</b><span>pay for attention, engagement and Mode Earn Club</span></li>
+          <li class="link" aria-hidden="true"></li>
           <li class="core"><b>m<i>ø</i>de earns</b><span>through app downloads, web sales, retail and licensing</span></li>
+          <li class="link" aria-hidden="true"></li>
           <li><b>You get rewarded</b><span>earning and saving on the phone you already use</span></li>
         </ol>
         <div class="stats">

@@ -23,7 +23,7 @@ if (!calm && matchMedia('(pointer: fine)').matches) {
 /* nav and sticky bar */
 const nav = $('[data-nav]');
 const sticky = $('[data-sticky]');
-const blockers = $$('[data-why], [data-waves], [data-problem], [data-product], .billion, .apps, [data-comps], .calc, .traction, .reviews, main .btn-l, footer');
+const blockers = $$('[data-why], [data-waves], [data-problem], [data-product], .billion, .apps, .give, .faq, .team, [data-comps], .calc, .traction, .reviews, main .btn-l, footer');
 const onScroll = () => {
   nav.classList.toggle('small', scrollY > 80);
   const busy = blockers.some((el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > innerHeight - 110; });
@@ -262,6 +262,7 @@ if (!calm) {
   drift('.giga', { scale: 0.55 }, '.billion', 'top 10%');
   drift('.faq details', { y: 90, opacity: 0.15 }, '.faq', 'top 25%');
   drift('.flow li', { y: 120, opacity: 0.12 }, '.flow', 'top 30%');
+  $$('.flow .link').forEach((l) => gsap.from(l, { scaleY: 0, ease: 'none', scrollTrigger: { trigger: l, start: 'top 90%', end: 'top 55%', scrub: true } }));
   gsap.from('.field i', { scaleY: 0.04, ease: 'none', stagger: 0.02, scrollTrigger: { trigger: '.field', start: 'top bottom', end: 'bottom 55%', scrub: 0.6 } });
   gsap.fromTo('.give-art img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-give]', start: 'top bottom', end: 'bottom top', scrub: true } });
 }
