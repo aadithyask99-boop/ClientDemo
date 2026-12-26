@@ -64,7 +64,7 @@ export const revenue = [
 
 // Five-star reviews copied word for word from Google Play (read 26 December 2026). Surnames shortened.
 export const reviews = [
-  { n: 'Gary P.', d: 'Dec 2026', t: 'Was very buggy at the beginning like 3 yrs ago but getting better. Next big update it needs is to their play apps/games section. Other than that you can make a ton of money (upwards of $100+/month doing the minimum, 20-30 mins usually but can depend on game)' },
+  { n: 'Gary P.', d: 'Dec 2026', t: 'Was very buggy at the beginning like 3 yrs ago but getting better. Next big update it needs is to their play apps/games section. Other than that you can make a ton of money (upwards of $100+/month doing the minimum, 20-30 mins usually but can depend on game) …' },
   { n: 'Andres R.', d: 'Dec 2026', t: "awesome interface. navigetion is easy and well set up. great games, lots of choices on surveys, offers, tasks, etc.. Man, I can't get enough of the way this app feels and looks. simply amazing 🤩" },
   { n: 'Dawood M.', d: 'Dec 2026', t: 'Great rewards app with plenty of ways to earn points—from background radio stations and daily missions to games and surveys. Everything is clearly organized and easy to navigate.' },
   { n: 'Kimberly F.', d: 'Dec 2026', t: "My most FAVORITE app of all time. They have great games and surveys and the payouts are even better. If you don't have this app, you need to download it, what are you waiting for!?!" },

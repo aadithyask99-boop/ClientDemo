@@ -7,7 +7,7 @@ A redesign of https://invest.modemobile.com/regs, built from the owner's Figma b
 ## Sources
 - Offer terms, revenue, margins: Mode Mobile's SEC filings (figures and links in `.claude/skills/design-craft/references/clients/mode.md`).
 - Totals, legends, FAQ, team, press, photos and videos: the live page, December 2026.
-- Reviews: 5-star Google Play reviews of the Earn App, quoted as written (surnames shortened).
+- Reviews: 5-star Google Play reviews of the Earn App, quoted as written (surnames shortened, long ones cut with an ellipsis).
 
 ## Placeholders and open items
 - The ten-ways drawings, the phone screen and six app marks are rough stand-ins.
