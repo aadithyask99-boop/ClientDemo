@@ -425,3 +425,14 @@ I turned the owner's "looks cluttered, find a fine balance" (EVM) into "the page
 - Critic: first pass called the documents small UI cards; enlarged them and gave them real fields (buyer, supplier, terms, dates, signature). Removed the box photo from the delivery note. Logos stay grey until hover (owner-approved), colour on touch.
 - Sourcing: simple-icons for 10 marks; Wikimedia Commons for Microsoft, Logitech, Canon, Brother (the direct upload URL worked when Special:FilePath was rate limited).
 - Lesson: when the owner asks for 'depth' on a B2B page, show the paperwork a buyer actually signs, not an illustration of a feeling.
+
+### 2026-12-26  Mode Mobile investor page  (mode: replicate per section, from the owner's Figma board)
+- Brief: the board's notes "religiously"; named references per section (Plasma hero, details.so carousel and cards, bondapp phone, Ordin comps, Sphere layout, Shotbase reviews, Effortel insights). Avoid: shortcuts. Placeholders allowed for new imagery.
+- Choices and reasons: cumulative revenue bars with each year printed, because single years fell in 2023; invest buttons switched off and a concept badge, because the page carries a real securities offer; videos are posters that play inline on a real site and open outside in the sandboxed preview, because artifacts block outside players.
+- Impeccable said: right: low contrast on the decorative ticker words and node text (fixed). Overridden: purple (client brand), one italic serif word (the Plasma reference), "cramped padding" on full-width sections.
+- Checklist said: sideways overflow on phone; upscaled press stills (replaced by logos); five sections with no scroll motion (added).
+- Owner reaction (their words): not yet seen.
+- Mistake and cause: the first handover candidate had a 605px phone layout, muddy cross-fades and a $22.1M/$22.2M mismatch. I checked whether things animated, not each pinned scene settled and mid-scrub; a later sideways drift re-broke the width I had just fixed.
+- Lesson: re-measure phone width after every motion change, and look at pinned scenes mid-scrub.
+- Promote to: checklist.
+
