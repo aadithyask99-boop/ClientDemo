@@ -1,0 +1,431 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource/newsreader/300.css';
+import '@fontsource/newsreader/300-italic.css';
+import '../styles/global.css';
+import * as d from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const a = (p: string) => `${base}/${p}`;
+const inv = d.offer.invest;
+const price = `$${d.offer.price.toFixed(2)}`;
+const fmt = (n: number) => n.toLocaleString('en-US');
+let run = 0;
+const bars = d.revenue.map((r) => {
+  run += r.amount;
+  return { ...r, total: run };
+});
+const top = run;
+// Placeholder marks for apps whose real icons have not been supplied.
+const glyph = [
+  'M50 14a36 36 0 1 0 1 0M36 40h1M64 40h1M32 60q18 22 36 0',
+  'M24 18h40l14 14v50H24zM36 42h28M36 56h28M36 70h16',
+  'M26 32h48l-5 52H31zM18 32h64M40 32V18h20v14M42 46v24M58 46v24',
+  'M20 20h24v24H20zM56 20h24v24H56zM20 56h24v24H20zM58 58h8M76 58h4v8M58 76h4M72 72h8v8',
+  'M58 16 38 54M30 52q22 4 30 14L46 86 18 70zM74 22v14M67 29h14',
+  'M50 16q26 30 26 46a26 26 0 0 1-52 0q0-16 26-46M40 64q2 10 12 11',
+];
+const twice = <T,>(x: T[]) => [...x, ...x];
+
+// Rough hand-drawn placeholder art for the ten ways to earn (to be replaced with real photography).
+const sketch = [
+  'M30 70V30l40-8v40M30 70a9 7 0 1 1-1-1M70 62a9 7 0 1 1-1-1',
+  'M18 40q4-10 18-8h28q14-2 18 8l6 24q-6 12-18 0H30q-12 12-18 0zM30 44v14M23 51h14M66 46h1M74 54h1',
+  'M14 54h18l8-22 14 40 8-18h24M50 14q10-8 16 2',
+  'M34 16h32v68H34zM52 30 40 54h12l-4 18 16-26H52z',
+  'M20 34h60l-6 48H26zM36 34q0-20 14-20t14 20M40 52q10 10 20 0',
+  'M50 14a36 36 0 1 0 1 0M14 50h72M50 14q-22 36 0 72M50 14q22 36 0 72',
+  'M18 22h56v58H18zM74 34h10v40q-4 8-10 6M28 34h36M28 48h16v18H28zM52 50h14M52 62h14',
+  'M24 18h52v66H24zM34 36l6 6 10-12M34 60l6 6 10-12M58 40h10M58 64h10',
+  'M14 26h72v48H14zM42 38l22 12-22 12zM32 86h36',
+  'M24 50h1M50 50h1M76 50h1M50 14a36 36 0 1 0 1 0',
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Mode investor page (concept)</title>
+  <meta name="description" content="Concept redesign of the Mode Mobile investor page." />
+</head>
+<body>
+  <header class="nav" data-nav>
+    <button class="logo" data-logo aria-label="Mode mobile, back to top">m<i>ø</i>de <span>mobile</span></button>
+    <nav aria-label="Sections">
+      <a href="#why">Why Mode</a><a href="#product">Product</a><a href="#traction">Traction</a><a href="#team">Team</a>
+    </nav>
+    <a class="btn btn-light btn-s" href={inv}>Invest now</a>
+  </header>
+  <div class="tape" data-tape aria-hidden="true"><div>{Array.from({ length: 12 }, () => <span>$MODE ticker reserved <b>Ø</b></span>)}</div></div>
+
+  <main>
+    <section class="hero" data-hero>
+      <video class="hero-film" data-film muted loop playsinline autoplay preload="metadata" poster={a('m/hero-loop.jpg')} src={a('m/hero-loop.mp4')} data-full-src={a('m/hero.mp4')}></video>
+      <div class="hero-shade"></div>
+      <div class="hero-body">
+        <h1 data-split aria-label="Own a piece of the phone that pays">Own a piece of the phone<br />that <em>pays</em></h1>
+        <p class="hero-sub">Get rewarded to <span class="loop" data-loop={d.loop.join(',')}>{d.loop[0]}</span></p>
+        <a class="btn btn-light btn-l" href={inv}>Invest now at {price}/share</a>
+        <p class="min">Minimum investment ${fmt(d.offer.minimum)}. All investments are subject to a 2.9% processing fee.</p>
+        <ul class="figs">
+          {d.figures.map((f) => <li><strong data-count={f.value} data-prefix={f.prefix}>{f.prefix}{fmt(f.value)}</strong><span>{f.label}</span></li>)}
+        </ul>
+      </div>
+      <div class="controls" role="group" aria-label="Film controls">
+        <button data-play aria-label="Pause film">Pause</button>
+        <button data-mute>Watch with sound</button>
+        <button data-full aria-label="Watch full screen">Full screen</button>
+      </div>
+      <div class="press">
+        <div class="track">{twice(d.press).map((p, i) => <img src={a(`logos/${p}.webp`)} alt={i < d.press.length ? d.pressNames[i] : ''} height="44" />)}</div>
+      </div>
+    </section>
+
+    <p class="legend">Design concept, not Mode’s official offering page. Mode Mobile has filed a post-qualification amendment to its offering statement under Tier 2 of Regulation A. No money or other consideration is being solicited, and if sent in response, will not be accepted, until it is qualified. <a href={d.offer.circular}>Read the offering circular</a>.</p>
+
+    <section class="calc paper" id="calculator">
+      <h2>See what you would own</h2>
+      <p class="lead">Fair pricing at {price} a share, with bonus shares as you go up.</p>
+      <div class="tabs" role="group" aria-label="Bonus tiers">
+        {d.offer.tiers.map((t) => <button data-tier={t.from}><b>${fmt(t.from)}+</b><span>{t.bonus * 100}% bonus</span></button>)}
+      </div>
+      <div class="calc-grid" data-calc data-price={d.offer.price} data-pre={d.offer.preMoney} data-tiers={JSON.stringify(d.offer.tiers)}>
+        <div class="calc-in">
+          <label for="amt">Your investment</label>
+          <div class="money"><span>$</span><input id="amt" type="number" min={d.offer.minimum} step="25" value="4950" inputmode="numeric" /></div>
+          <input class="range" type="range" min="0" max="1000" value="0" aria-label="Investment amount slider" />
+          <div class="ends"><span>${fmt(d.offer.minimum)}</span><span>$100,000</span></div>
+          <a class="btn btn-accent btn-l" href={inv}>Invest now at {price}/share</a>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <p>You would get</p>
+          <strong data-total>9,900</strong>
+          <p>shares</p>
+          <dl>
+            <div><dt>Bought</dt><dd data-cash>9,000</dd></div>
+            <div><dt>Bonus</dt><dd data-bonus>900</dd></div>
+            <div><dt>Price per share after bonus</dt><dd data-eff>$0.50</dd></div>
+          </dl>
+          <p class="own">About <span data-own>0.00055%</span> of the company, out of roughly 1.82 billion shares at the $998,968,554 pre-money valuation.</p>
+        </div>
+        <div class="pile"><div class="stack" data-stack aria-hidden="true"></div><p data-per>Each square is 500 shares</p></div>
+      </div>
+      <p class="fine">Shares are not listed and cannot easily be sold. Figures exclude the 2.9% fee. Bonus shares are subject to availability and the limits in the offering circular.</p>
+    </section>
+
+    <section class="why" id="why" data-why>
+      <div class="pin">
+        <div class="beat" data-beat>
+          <h2>Why Mode, why now</h2>
+          <img class="deloitte" src={a('logos/deloitte.webp')} alt="Deloitte" />
+          <p class="huge">Fastest growing software company in North America</p>
+          <p class="small">Deloitte Technology Fast 500, 2023. 32,481% revenue growth, 2019 to 2022.</p>
+        </div>
+        <div class="beat" data-beat>
+          <p class="huge">On national retail shelves</p>
+          <div class="retail">
+            <img src={a('logos/bestbuy.svg')} alt="Best Buy" /><img src={a('logos/amazon.svg')} alt="Amazon" /><img src={a('logos/walmart.svg')} alt="Walmart" /><img src={a('logos/target.webp')} alt="Target" />
+          </div>
+        </div>
+        <div class="beat ticker" data-beat>
+          <div class="side l" aria-hidden="true">{twice(['Reserved', 'Nasdaq', '$MODE', 'Ticker']).map((w) => <span>{w}</span>)}</div>
+          <div class="core">
+            <p class="sym">$MODE</p>
+            <p class="small">Mode Mobile announces the $MODE ticker is reserved</p>
+            <span class="nasdaq"><img src={a('logos/nasdaq.webp')} alt="Nasdaq" /></span>
+            <p class="tiny">A reserved ticker does not mean the company is eligible to list on Nasdaq or will ever complete a listing.</p>
+          </div>
+          <div class="side r" aria-hidden="true">{twice(['Ticker', '$MODE', 'Nasdaq', 'Reserved']).map((w) => <span>{w}</span>)}</div>
+        </div>
+        <div class="beat nyse" data-beat>
+          <p class="huge">Heard at the New York Stock Exchange</p>
+          <a class="frame vid" data-embed="https://player.vimeo.com/video/990318598?h=a81dc055c9" href="https://vimeo.com/990318598/a81dc055c9" target="_blank" rel="noopener"><img src={a('m/nyse.jpg')} alt="Mode’s CEO interviewed by FinTech TV on the New York Stock Exchange floor" loading="lazy" /><span>Play video</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="waves paper" data-waves>
+      <h2>People are talking</h2>
+      <div class="rail" data-rail>
+        {d.stories.map((s, i) => (
+          <article class:list={['story', { on: i === 1 }]} data-story>
+            <div class:list={['shot', { still: !s.video }]} data-video={s.video}>
+              {s.video ? <img src={a(`m/${s.img}.webp`)} alt={s.name} loading="lazy" /> : <img class="mark" src={a(`logos/${s.img.slice(4)}.webp`)} alt={s.name} loading="lazy" />}
+              {s.video && <button class="playdot" aria-label={`Play ${s.name}`}>Play</button>}
+              <p class="cap"><b>{s.name}</b><span>{s.role}</span></p>
+            </div>
+            <div class="facts">
+              <h3>{s.name}</h3><p>{s.role}</p>
+              <dl>{s.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              <a href={inv}>Invest alongside <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="arrows"><button data-prev aria-label="Previous story">←</button><span class="dots" data-dots>{d.stories.map((_, i) => <i class:list={{ on: i === 1 }}></i>)}</span><button data-next aria-label="Next story">→</button></div>
+    </section>
+
+    <section class="problem" data-problem>
+      <div class="pin">
+        <canvas class="globe" data-globe="problem" aria-hidden="true"></canvas>
+        <div class="problem-copy">
+          <h2>Half of Americans can't cover a $1,000 emergency</h2>
+          <p class="lead">Globally, 6.8 billion people earn less than $12,000 a year, yet their smartphones hold the key to new income.</p>
+          <ul>{d.problem.map((p) => <li data-pnum><strong>{p.n}</strong><span>{p.text}</span><small>{p.src}</small></li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="vision">
+      <div class="two">
+        <h2 data-words>Seven billion phones could be paying their owners</h2>
+        <div>
+          <p>As Uber did with cars and Airbnb did with homes, Mode turns a smartphone into an asset that earns. People earn and save from the things they already do on it.</p>
+        </div>
+      </div>
+      <div class="field" aria-hidden="true">{Array.from({ length: 40 }, (_, i) => <i style={`--h:${(0.1 + 0.9 * Math.pow(i / 39, 2)).toFixed(3)}`}></i>)}</div>
+      <div class="stats">
+        <p><strong>$1T+</strong><span>total addressable market</span></p>
+        <p><strong>4 trillion</strong><span>hours spent on smartphones every year, nearly 40 hours a week per person</span></p>
+        <p><strong>$110B / $100B</strong><span>short-term rental and ride-sharing markets, built the same way</span></p>
+      </div>
+    </section>
+
+    <section class="manifesto paper">
+      <h2>Basic income, <em>built by a company</em></h2>
+      <p class="big">Pioneering privatized universal basic income. As AI and automation reshape work, EarnOS returns to people some of the value their attention already creates.</p>
+      <a class="frame vid" data-embed="https://player.vimeo.com/video/990320289?h=b760f3b41b" href="https://vimeo.com/990320289/b760f3b41b" target="_blank" rel="noopener"><img src={a('m/ubi.jpg')} alt="Elon Musk speaking about universal basic income" loading="lazy" /><span>Play video</span></a>
+      <p class="fine center">Clip: Elon Musk on universal basic income, at the World Government Summit. It is not an endorsement of Mode.</p>
+      <a class="btn btn-accent btn-l" href={inv}>Invest now at {price}/share</a>
+    </section>
+
+    <section class="ways">
+      <h2>Ten ways your day pays</h2>
+      {[d.ways.slice(0, 5), d.ways.slice(5)].map((row, r) => (
+        <div class:list={['marq', { rev: r === 1 }]}>
+          <div class="track">
+            {[...row, ...row, ...row, ...row].map((w, i) => (
+              <figure class="way" aria-hidden={i >= row.length ? 'true' : undefined}>
+                <svg viewBox="0 0 100 100" aria-hidden="true"><path d={sketch[d.ways.indexOf(w)]} /></svg>
+                <figcaption>{w}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="product" id="product" data-product>
+      <div class="pin">
+        <div class="phone-wrap" data-phone>
+          <div class="phone" data-egg-phone tabindex="0" role="button" aria-label="Press and hold to charge the phone">
+            <div class="back"></div>
+            {Array.from({ length: 6 }, (_, i) => <div class="edge" style={`--z:${i}`}></div>)}
+            <div class="screen">
+              <span class="notch"></span>
+              <b>m<i>ø</i>de</b><small>earn phone</small>
+              <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 70q10-40 30-38t30-16M62 14l20 2-4 20M24 82h52" /></svg>
+              <span class="charge" data-charge></span>
+            </div>
+          </div>
+          <div class="pops" data-pops>
+            <p><strong>100+</strong>hours a month</p><p><strong>2.5x</strong>more income</p><p><strong>3x</strong>retention</p>
+          </div>
+        </div>
+        <div class="pbeat right" data-pbeat>
+          <h2>One phone, built to earn</h2>
+          <ol class="steps">
+            <li class="on"><h3>Mode EarnPhone</h3><p>A smartphone with earning features built in.</p></li>
+            <li><h3>EarnOS</h3><p>The software that turns other smartphones into EarnPhones.</p></li>
+            <li><h3>Earn App</h3><p>Rewards for music, games, charging and more.</p></li>
+          </ol>
+        </div>
+        <div class="pbeat left" data-pbeat>
+          <p class="price">$99</p>
+          <h2>Sold out at national retailers</h2>
+          <p class="lead">EarnPhone 2 started at $99 with unlimited talk and text. Mode is now licensing EarnOS to device makers and carriers.</p>
+          <div class="retail s"><img src={a('logos/bestbuy.svg')} alt="Best Buy" /><img src={a('logos/walmart.svg')} alt="Walmart" /><img src={a('logos/amazon.svg')} alt="Amazon" /><img src={a('logos/target.webp')} alt="Target" /></div>
+        </div>
+        <div class="pbeat right" data-pbeat>
+          <h2>People with the phone stay</h2>
+          <p class="lead">Compared with the Earn App alone, EarnPhone users average over 100 hours a month, earn 2.5x more and stay 3x longer.</p>
+          <a class="btn btn-light btn-l" href={inv}>Invest now at {price}/share</a>
+        </div>
+      </div>
+      <div class="money-flow">
+        <h2>How Mode makes money</h2>
+        <ol class="flow">
+          <li><b>Advertisers and subscribers</b><span>pay for attention, engagement and Mode Earn Club</span></li>
+          <li class="core"><b>m<i>ø</i>de earns</b><span>through app downloads, web sales, retail and licensing</span></li>
+          <li><b>You get rewarded</b><span>earning and saving on the phone you already use</span></li>
+        </ol>
+        <div class="stats">
+          <p><strong>$22.2M</strong><span>net revenue, 2025</span></p>
+          <p><strong>92%</strong><span>gross margin, 2025</span></p>
+          <p><strong>77%</strong><span>gross margin, first half 2026</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="billion">
+      <canvas class="globe" data-globe="drag" aria-label="Globe showing where people use Mode. Drag to turn it." role="img"></canvas>
+      <div class="billion-copy">
+        <h2>Earned and saved, worldwide</h2>
+        <p class="giga">$1B+</p>
+        <p class="pair"><span><b>50M+</b> EarnOS beta accounts</span><span><b>170+</b> active countries</span></p>
+        <p class="fine">Drag the globe</p>
+      </div>
+    </section>
+
+    <section class="apps paper">
+      <div class="apps-copy">
+        <h2>Apps people already open</h2>
+        <p class="lead">Mode acquires consumer apps with loyal users and brings them onto EarnOS, where rewards, monetization, data and distribution work as one.</p>
+        <p class="latest">Newest in the family: JibJab and TLDL, August 2026.</p>
+        <a class="btn btn-accent btn-l" href={inv}>Invest now at {price}/share</a>
+      </div>
+      <div class="cols" aria-label="Mode apps">
+        {[0, 1, 2].map((c) => (
+          <div class:list={['col', { rev: c === 1 }]}>
+            <div class="track">
+              {twice([0, 1, 2].map((r) => r * 3 + c)).map((n) => <img src={a(`m/app${n}.webp`)} alt="" loading="lazy" />)}
+              {twice(d.newApps.slice(c * 2, c * 2 + 2)).map((n) => <span class={`tile t${d.newApps.indexOf(n)}`}><svg viewBox="0 0 100 100" aria-hidden="true"><path d={glyph[d.newApps.indexOf(n)]} /></svg>{n}</span>)}
+              {[0, 1, 2].map((r) => <img src={a(`m/app${r * 3 + c}.webp`)} alt="" loading="lazy" />)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="comps" data-comps>
+      <div class="pin">
+        <h2>Where three huge markets meet</h2>
+        <div class="orbit">
+          <canvas class="globe" data-globe="comps" aria-hidden="true"></canvas>
+          <span class="big-o" aria-hidden="true">ø</span>
+          <svg class="wires" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+            {['M500 260 C360 260 360 90 210 90', 'M500 260 C640 260 640 90 790 90', 'M500 260 C360 260 330 270 190 270', 'M500 260 C640 260 670 270 810 270', 'M500 260 C360 260 360 450 250 450'].map((p) => <path data-wire d={p} pathLength="1" />)}
+          </svg>
+          {d.comps.map((c, i) => <div class={`comp c${i}`} data-comp><strong>{c.value}</strong><b>{c.name}</b><span>{c.note}</span></div>)}
+        </div>
+        <a class="btn btn-light btn-l" href={inv}>Invest now at {price}/share</a>
+        <p class="fine">Public and private market sizes for context. They are not a valuation of Mode or a forecast.</p>
+      </div>
+    </section>
+
+    <section class="join paper">
+      <h2>Join the people backing Mode</h2>
+      <p class="big">Millions raised from over 66,000 shareholders, with angel investors including Adam Carolla, and CNBC contributor and options trader Jon Najarian.</p>
+      <a class="frame vid" data-embed="https://player.vimeo.com/video/951984369" href="https://vimeo.com/951984369" target="_blank" rel="noopener"><img src={a('m/join.jpg')} alt="Jon Najarian at Nasdaq talking about Mode" loading="lazy" /><span>Play video</span></a>
+      <a class="btn btn-accent btn-l" href={inv}>Invest now at {price}/share</a>
+    </section>
+
+    <section class="traction" id="traction">
+      <h2>Revenue you can check</h2>
+      <p class="lead">Reported net revenue added up year by year since 2021, from Mode's SEC filings. Each year's own figure sits under its bar.</p>
+      <div class="chart" data-chart role="img" aria-label={`Cumulative revenue: ${bars.map((b) => `${b.year} ${b.total.toFixed(1)} million`).join(', ')}`}>
+        {bars.map((b, i) => (
+          <div class:list={['bar', { last: i === bars.length - 1 }]} style={`--h:${b.total / top};--i:${i}`}>
+            <span class="tot">${b.total.toFixed(1)}M</span>
+            <i></i>
+            <span class="yr"><b>{b.year}</b>{b.year === 'First half 2026' ? '+' : ''}${b.amount.toFixed(1)}M</span>
+          </div>
+        ))}
+      </div>
+      <p class="fine">First half 2026 is unaudited.</p>
+      <h2>Key insights</h2>
+      <div class="insights" data-insights>
+        <div><p>Revenue growth, 2025</p><strong style="--f:.62">+82.5%</strong><span>$12.1M in 2024 to $22.2M in 2025.</span></div>
+        <div><p>2025 EBITDA, pro forma</p><strong style="--f:.3">$11.8M</strong><span>Includes full year results of businesses acquired in 2025. Reported 2025 result: net loss of $5.9M.</span></div>
+        <div><p>First half 2026</p><strong style="--f:.78">$26.5M</strong><span>Against $9.2M in the first half of 2025, up 189%.</span></div>
+      </div>
+    </section>
+
+    <section class="target paper">
+      <h2>Next: <em>$250M</em></h2>
+      <p class="big">The goal is $250 million in revenue in two years, by licensing EarnOS to smartphone makers and carriers and serving a user base that is already mostly international.</p>
+      <div class="tiles">
+        <div class="t1"><strong data-count="85" data-suffix="%">85%</strong><span>of Mode's revenue comes from the United States</span></div>
+        <div class="t2"><strong data-count="75" data-suffix="%">75%</strong><span>of registered beta users are international</span></div>
+        <div class="t3"><strong>1.21B</strong><span>smartphones sold globally in 2022</span></div>
+      </div>
+      <p class="fine">A target is a forward-looking statement, not a promise. Actual results may differ materially.</p>
+    </section>
+
+    <section class="reviews">
+      <h2>Ask the people earning</h2>
+      <p class="lead">Over 2 million 5-star reviews. 4.5 stars from 3.6 million ratings on Google Play.</p>
+      <div class="wall" data-wall>
+        {[0, 1, 2, 3].map((c) => (
+          <div class="wcol">
+            {c < 3 && <figure class="win">
+              <button class="winshot" data-video={d.winners[c].video ?? ''} aria-label={d.winners[c].video ? 'Play winner video' : undefined} tabindex={d.winners[c].video ? 0 : -1}><img src={a(`m/${d.winners[c].img}.webp`)} alt="" loading="lazy" />{d.winners[c].video && <span>Play</span>}</button>
+              <blockquote>{d.winners[c].t}</blockquote><figcaption>{d.winners[c].who}</figcaption>
+            </figure>}
+            {d.reviews.filter((_, i) => i % 4 === c).map((r) => <figure><blockquote>{r.t}</blockquote><figcaption><i aria-hidden="true">{r.n[0]}</i><span><b>{r.n}</b><br />★★★★★ {r.d}</span></figcaption></figure>)}
+          </div>
+        ))}
+      </div>
+      <p class="fine">Selected 5-star Google Play reviews, quoted as written. Sweepstakes prizes are not earnings from ordinary use. App reviews say nothing about an investment return.</p>
+    </section>
+
+    <section class="team paper" id="team">
+      <h2>The people behind Mode</h2>
+      <p class="big">Shaped by talent from Microsoft, Intel, Google and Goldman Sachs, and backed by venture and angel investors.</p>
+      <h3>Senior leadership</h3>
+      <ul class="faces">{d.leaders.map(([k, n, r]) => <li><img src={a(`team/${k}.webp`)} alt="" loading="lazy" /><b>{n}</b><span>{r}</span></li>)}</ul>
+      <h3>Advisors and investors</h3>
+      <ul class="faces adv">{d.advisors.map(([k, n, r]) => <li><img src={a(`team/${k}.webp`)} alt="" loading="lazy" /><b>{n}</b><span>{r}</span></li>)}</ul>
+      <h3>With team members from</h3>
+      <div class="marq names"><div class="track">{twice(d.alumni).map((n, i) => <span aria-hidden={i >= d.alumni.length ? 'true' : undefined}>{n}</span>)}</div></div>
+    </section>
+
+    <section class="give">
+      <div class="give-card" data-give>
+        <div class="give-art">
+          <img src={a('m/donation.webp')} alt="A soldier using a phone" loading="lazy" />
+        </div>
+        <div>
+          <h2>Over $<span data-count="250000">250,000</span> of EarnPhones donated</h2>
+          <p class="lead">Thousands of EarnPhones have reached families and veterans in need through the Youngstown Community Foodbank. As an investor you can keep up to 6 Mode Earn Club memberships: use them, gift them or donate them.</p>
+          <a class="btn btn-light btn-l" href={inv}>Invest $1,950+ to donate 6 memberships</a>
+          <p class="fine">Android-based devices.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq paper">
+      <h2>Questions</h2>
+      <div>{d.faq.map(([q, t]) => <details><summary>{q}</summary><p>{t}</p></details>)}</div>
+    </section>
+  </main>
+
+  <footer>
+    <h2>Own part of <em>what comes next</em></h2>
+    <a class="btn btn-accent btn-l" href={inv}>Invest now at {price}/share</a>
+    <p>Up to 20% bonus shares: $1,950+ 5%, $4,950+ 10%, $9,950+ 15%, $24,950+ 20%. Minimum investment $1,375. All investments are subject to a 2.9% processing fee.</p>
+    <form data-signup>
+      <p>Interested in how Mode makes money?</p>
+      <label><span>Full name</span><input required autocomplete="name" /></label>
+      <label><span>Email</span><input required type="email" autocomplete="email" /></label>
+      <button class="btn btn-light" type="submit">Register</button>
+      <p class="fine" data-signed>Concept page: nothing is sent or stored.</p>
+    </form>
+    <div class="giant" aria-hidden="true">m<button class="o" data-egg-o tabindex="-1">ø</button>de.inc</div>
+    <div class="legal">
+      <p>No sale may be made to you in this offering if the aggregate purchase price you pay is more than 10% of the greater of your annual income or net worth. Different rules apply to accredited investors and non-natural persons. Before making any representation that your investment does not exceed applicable thresholds, review Rule 251(d)(2)(i)(C) of Regulation A.</p>
+      <p>An investment in our securities involves a high degree of risk. You should only invest if you can afford a complete loss of your investment. Neither the Securities and Exchange Commission nor any state securities commission has approved or disapproved of these securities or passed upon the merits of this offering. Any representation to the contrary is a criminal offense.</p>
+      <p>This communication does not constitute an offer to sell or a solicitation of any offer to buy any security other than the securities offered hereby, in any jurisdiction in which such offer is not authorized.</p>
+      <p>This page contains forward-looking statements based on management's current expectations. Actual results may differ materially. Do not place undue reliance on them.</p>
+      <p>Mode Mobile recently received a ticker reservation with Nasdaq ($MODE). Obtaining a ticker does not mean the company is eligible to list on Nasdaq or would ever complete a listing on Nasdaq.</p>
+      <p>Mode Mobile was ranked Deloitte's 2023 #1 fastest-growing software company in North America with 32,481% 3-year revenue growth. $1B+ earned and saved is across Mode Mobile properties. Pro forma figures include full year results of businesses acquired in 2025.</p>
+      <p><a href={d.offer.circular}>Offering circular</a> · invest@modemobile.com · +1 (872) 265-3932</p>
+    </div>
+  </footer>
+
+  <a class="sticky" data-sticky href={inv}><span>Invest at {price}/share</span><small>Up to 20% bonus shares</small></a>
+  <script>import '../scripts/main.ts';</script>
+</body>
+</html>
