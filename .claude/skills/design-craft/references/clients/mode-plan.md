@@ -54,3 +54,14 @@ Emberbun (burger layers part on scroll): phone parts in section 9. Tavelle (turn
 
 ## Placeholders
 Rough hand-drawn SVG sketches for all new imagery. Existing live-page videos, logos and team photos reused.
+
+## Owner's answers on the plan (2026-12-26)
+- NYSE belongs in the animated "Why invest" sequence, as planned.
+- Show share price $0.55; no comparison with a previous price.
+- Per-user figures: owner is unsure; draw the money flow without numbers.
+- Minimum $1,375.
+- Wording in the rough mock is a draft and may be rewritten.
+- Build go: not yet given explicitly.
+
+## Proposed headlines (awaiting owner)
+Hero "Own a piece of the phone that pays" (loop: get rewarded to listen / play / walk / charge / shop) · Why invest "Why Mode, why now" · Making Waves "People are talking" · Problem "Half of Americans can't cover a $1,000 emergency" · Vision "Seven billion phones could be paying their owners" · Manifesto "Basic income, built by a company" · Ten ways "Ten ways your day pays" · Product "One phone, built to earn" · Money "How Mode makes money" · $1B+ "Earned and saved, worldwide" · Apps "Apps people already open" · Comps "Where three huge markets meet" · Join "Join the people backing Mode" · Traction "Revenue you can check" · Target "Next: $250M" · Reviews "Ask the people earning" · Team "The people behind Mode" · Close "Own part of what comes next"
