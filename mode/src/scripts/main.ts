@@ -325,6 +325,18 @@ if (pinned) {
   gsap.from('[data-comp]', { scale: 0.5, opacity: 0, stagger: 0.12, scrollTrigger: { trigger: '.orbit', start: 'top 75%' } });
 }
 
+/* invest buttons are switched off in the concept */
+const badge = $('[data-concept]');
+let badgeT = 0;
+document.addEventListener('click', (e) => {
+  if (!(e.target as Element).closest('a[href="#concept"]')) return;
+  e.preventDefault();
+  badge.textContent = 'Investing is switched off: this is a concept design';
+  badge.classList.add('loud');
+  clearTimeout(badgeT);
+  badgeT = window.setTimeout(() => { badge.textContent = 'Concept design, not Mode’s page'; badge.classList.remove('loud'); }, 3200);
+});
+
 /* sign-up: concept only */
 $<HTMLFormElement>('[data-signup]').addEventListener('submit', (e) => {
   e.preventDefault();

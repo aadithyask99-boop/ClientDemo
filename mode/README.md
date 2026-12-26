@@ -15,7 +15,7 @@ A redesign of https://invest.modemobile.com/regs, built from the owner's Figma b
 - "Team members from" is text: company logos not supplied.
 - The planned sliding phone in the donation card is not built (the photo already shows the phones).
 - The offering circular link and legends must be checked by Mode's counsel before any real use.
-- The sign-up form sends nothing.
+- The sign-up form sends nothing. Invest buttons are switched off (the live portal address is in `src/data/site.ts`).
 - Video players are blocked in the artifact preview; there they open on Vimeo or YouTube.
 
 ## Easter eggs

@@ -4,7 +4,7 @@ export const offer = {
   price: 0.55,
   minimum: 1375,
   preMoney: 998968554,
-  invest: 'https://invest.modemobile.com/rega-portal-rega',
+  invest: '#concept', // live portal: https://invest.modemobile.com/rega-portal-rega (switched off in the concept)
   circular: 'https://www.sec.gov/Archives/edgar/data/1748441/000149315226041122/partiiandiii.htm',
   tiers: [
     { from: 1950, bonus: 0.05 },
